@@ -306,7 +306,7 @@
                   <span class="text-[11px] font-bold text-cyan-300">Estado de Licencia:</span>
                   <span id="licenseStatusText" class="text-xs font-extrabold text-amber-400">REQUIERE CÓDIGO ACTIVO</span>
                 </div>
-                <p id="bitacoraStatusSubtext" class="text-[10px] text-slate-300">Cada código incluye 3 descargas de planeación y libera el uso ilimitado de las Bitácoras Oficiales SEP.</p>
+                <p id="bitacoraStatusSubtext" class="text-[10px] text-slate-300">Los códigos estándar incluyen 3 descargas de planeación; los de Ciclo Escolar son ilimitados. Las Bitácoras SEP son ilimitadas tras activar.</p>
               </div>
             </div>
 
@@ -316,10 +316,10 @@
               </button>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <button id="btnDownloadPDF" onclick="consumeCreditAndPrintPDF()" class="py-3 px-3 rounded-2xl font-display font-black text-xs bg-slate-900 hover:bg-slate-800 text-amber-300 border-2 border-amber-400 shadow-lg">
-                  🖨️ 2. IMPRIMIR / PDF (-1)
+                  🖨️ 2. IMPRIMIR / PDF
                 </button>
                 <button id="btnDownloadWord" onclick="consumeCreditAndDownloadWord()" class="py-3 px-3 rounded-2xl font-display font-black text-xs bg-blue-700 hover:bg-blue-600 text-white border-2 border-blue-400 shadow-lg">
-                  📄 3. DESCARGAR WORD (-1)
+                  📄 3. DESCARGAR WORD
                 </button>
               </div>
             </div>
@@ -528,7 +528,7 @@
         <h3 class="font-display font-black text-lg">🔑 Activar Código de Compra</h3>
         <button onclick="closeUnlockModal()" class="font-bold text-slate-500">✕</button>
       </div>
-      <p class="text-xs text-slate-600">Ingresa tu código adquirido. Activa <strong>3 descargas para tu Planeación</strong> (en PDF o Word) y libera de manera <strong>ilimitada las 2 Bitácoras Oficiales SEP</strong>.</p>
+      <p class="text-xs text-slate-600">Ingresa tu código adquirido. Activa las descargas de tu Planeación (en PDF o Word) y libera de manera <strong>ilimitada las 2 Bitácoras Oficiales SEP</strong>.</p>
       <input id="inpClientCode" type="text" placeholder="PMX-08S-03P-XXXX-XXXX" class="w-full rounded-xl border-2 border-slate-300 px-3 py-2.5 font-mono font-bold text-center uppercase text-xs" />
       <button onclick="redeemClientCode()" class="w-full py-3 rounded-xl bg-amber-400 text-slate-950 font-display font-black text-xs">ACTIVAR CÓDIGO Y LIBERAR BITÁCORAS ILIMITADAS</button>
     </div>
@@ -573,15 +573,16 @@
       </div>
 
       <div class="p-3.5 rounded-xl bg-slate-800 border border-emerald-500/40 space-y-3">
-        <label class="font-extrabold text-emerald-300 uppercase block">3. Emitir Código VIP (3 Impresiones de Planeación + Bitácoras Ilimitadas)</label>
+        <label class="font-extrabold text-emerald-300 uppercase block">3. Emitir Código VIP o Licencia de Ciclo Escolar Ilimitada</label>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <select id="selVipMaxSessions" class="rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-2 font-bold text-white">
+          <select id="selVipMaxSessions" onchange="toggleSchoolUnlimitedInputs()" class="rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-2 font-bold text-white">
             <option value="08">Paquete 8 Sesiones ($100)</option>
             <option value="20">Paquete 20 Sesiones ($200)</option>
             <option value="40">Paquete 40 Sesiones ($300)</option>
+            <option value="99">Licencia Ciclo Escolar Ilimitada (∞)</option>
           </select>
           <input id="inpVipPdfLimit" type="number" min="1" max="99" value="3" class="rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-2 font-bold text-amber-300" title="Impresiones de Planeación (Por defecto: 3)" />
-          <button onclick="issueSignedVipCode()" class="py-2 rounded-lg bg-emerald-500 text-slate-950 font-extrabold">🎲 Generar Código (3 Créditos)</button>
+          <button onclick="issueSignedVipCode()" class="py-2 rounded-lg bg-emerald-500 text-slate-950 font-extrabold">🎲 Generar Código</button>
         </div>
         <div id="newlyGeneratedCodeBox" class="hidden p-2.5 rounded-lg bg-emerald-950 border border-emerald-400 flex items-center justify-between">
           <span id="newlyGeneratedCodeText" class="font-mono font-black text-sm text-white"></span>
@@ -878,12 +879,13 @@
       if (!localStorage.getItem(STORAGE_KEYS.VIP_DB)) {
         const sig = computeCodeSignature("08", "03", "7K9M");
         const code = `PMX-08S-03P-7K9M-${sig}`;
-        localStorage.setItem(STORAGE_KEYS.VIP_DB, JSON.stringify({ [code]: { maxSessions: 8, pdfCredits: 3 } }));
+        localStorage.setItem(STORAGE_KEYS.VIP_DB, JSON.stringify({ [code]: { maxSessions: 8, pdfCredits: 3, cicloIlimitado: false } }));
       }
       applySavedCustomBlocks();
       updateStaticCurriculum();
       onMethodologyCascadeChange();
       updateCalendarPreview();
+      toggleSchoolUnlimitedInputs();
       refreshLicenseUI();
       renderBitacorasSEP();
       initClinicAndBoard();
@@ -919,13 +921,16 @@
             temperature: 0.75
           })
         });
-        const data = await res.json();
-        if (data.error) throw new Error("El motor externo rechazó la solicitud o no tiene saldo/créditos activos.");
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.error) {
+          const detail = data?.error?.message || `HTTP ${res.status}`;
+          throw new Error(`El proveedor de IA rechazó la solicitud (${detail}). Verifica saldo/créditos activos o la llave en el Panel Maestro.`);
+        }
         const raw = data?.choices?.[0]?.message?.content;
-        if (!raw) throw new Error("No se recibió respuesta del motor; revisa tu conexión o llave en el Panel Maestro.");
+        if (!raw) throw new Error("No se recibió contenido del proveedor de IA.");
         return parseCleanJSON(raw);
       } else {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -933,10 +938,13 @@
             generationConfig: { temperature: 0.75, responseMimeType: "application/json" }
           })
         });
-        const data = await res.json();
-        if (data.error) throw new Error("El motor externo rechazó la solicitud o no tiene saldo/créditos activos.");
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.error) {
+          const detail = data?.error?.message || `HTTP ${res.status}`;
+          throw new Error(`El proveedor de IA rechazó la solicitud (${detail}). Verifica cuota/facturación activa o la llave en el Panel Maestro.`);
+        }
         const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!raw) throw new Error("No se recibió respuesta del motor; revisa tu conexión o llave en el Panel Maestro.");
+        if (!raw) throw new Error("No se recibió contenido del proveedor de IA.");
         return parseCleanJSON(raw);
       }
     }
@@ -1024,8 +1032,25 @@
     }
 
     // =========================================================================
-    // 5. PANEL MAESTRO, CÓDIGOS VIP Y EDITOR POR BLOQUES
+    // 5. PANEL MAESTRO, CÓDIGOS VIP / CICLO ESCOLAR ILIMITADO Y EDITOR
     // =========================================================================
+    function isEntrySchoolUnlimited(entry) {
+      return Boolean(entry && (entry.cicloIlimitado || entry.pdfCredits >= 99));
+    }
+
+    function toggleSchoolUnlimitedInputs() {
+      const pkgStr = document.getElementById("selVipMaxSessions")?.value;
+      const pdfInp = document.getElementById("inpVipPdfLimit");
+      if (!pdfInp) return;
+      if (pkgStr === "99") {
+        pdfInp.value = "99";
+        pdfInp.disabled = true;
+      } else {
+        pdfInp.disabled = false;
+        if (pdfInp.value === "99") pdfInp.value = "3";
+      }
+    }
+
     function getVipDatabase() {
       try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.VIP_DB)) || {}; } catch { return {}; }
     }
@@ -1057,6 +1082,7 @@
       document.getElementById("inpMasterApiKey").value = localStorage.getItem(STORAGE_KEYS.API_KEY) || PRE_EMBEDDED_ENGINE_KEY || "";
       document.getElementById("selAiProvider").value = localStorage.getItem(STORAGE_KEYS.AI_PROVIDER) || PRE_EMBEDDED_PROVIDER || "AUTO";
       document.getElementById("inpNewMasterPass").value = localStorage.getItem(STORAGE_KEYS.MASTER_PASS) || DEFAULT_MASTER_PIN;
+      toggleSchoolUnlimitedInputs();
       renderVipCodesTable();
       loadSelectedCodeBlock();
       document.getElementById("masterModal").classList.remove("hidden");
@@ -1178,7 +1204,10 @@
 
     function issueSignedVipCode() {
       const pkgStr = document.getElementById("selVipMaxSessions").value;
-      const pdfLimit = Math.min(99, Math.max(1, parseInt(document.getElementById("inpVipPdfLimit").value, 10) || 3));
+      const isSchoolUnlimited = pkgStr === "99";
+      const pdfLimit = isSchoolUnlimited
+        ? 99
+        : Math.min(99, Math.max(1, parseInt(document.getElementById("inpVipPdfLimit").value, 10) || 3));
       const pdfStr = String(pdfLimit).padStart(2, "0");
       const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
       let nonce = "";
@@ -1186,7 +1215,11 @@
       const sig = computeCodeSignature(pkgStr, pdfStr, nonce);
       const code = `PMX-${pkgStr}S-${pdfStr}P-${nonce}-${sig}`;
       const db = getVipDatabase();
-      db[code] = { maxSessions: parseInt(pkgStr, 10), pdfCredits: pdfLimit };
+      db[code] = {
+        maxSessions: isSchoolUnlimited ? 40 : parseInt(pkgStr, 10),
+        pdfCredits: pdfLimit,
+        cicloIlimitado: isSchoolUnlimited
+      };
       saveVipDatabase(db);
       document.getElementById("newlyGeneratedCodeText").textContent = code;
       document.getElementById("newlyGeneratedCodeBox").classList.remove("hidden");
@@ -1207,12 +1240,16 @@
       const db = getVipDatabase();
       const box = document.getElementById("vipCodesTableContainer");
       const keys = Object.keys(db);
-      box.innerHTML = keys.length ? keys.map(c => `
-        <div class="flex justify-between items-center bg-slate-900 px-2.5 py-1.5 rounded border border-slate-800">
-          <span><strong class="text-emerald-400 font-mono">${c}</strong> • ${db[c].maxSessions} ses. • <strong class="text-amber-300">Impresiones Plan: ${db[c].pdfCredits}</strong></span>
-          <button onclick="deleteVipCode('${c}')" class="text-rose-400 font-bold">Eliminar</button>
-        </div>
-      `).join("") : `<p class="text-slate-500 text-center">Sin códigos.</p>`;
+      box.innerHTML = keys.length ? keys.map(c => {
+        const isUnlim = isEntrySchoolUnlimited(db[c]);
+        const creditLabel = isUnlim ? "Ciclo Escolar: ∞" : `Impresiones Plan: ${db[c].pdfCredits}`;
+        return `
+          <div class="flex justify-between items-center bg-slate-900 px-2.5 py-1.5 rounded border border-slate-800">
+            <span><strong class="text-emerald-400 font-mono">${c}</strong> • ${isUnlim ? "Hasta 40 ses." : db[c].maxSessions + " ses."} • <strong class="text-amber-300">${creditLabel}</strong></span>
+            <button onclick="deleteVipCode('${c}')" class="text-rose-400 font-bold">Eliminar</button>
+          </div>
+        `;
+      }).join("") : `<p class="text-slate-500 text-center">Sin códigos.</p>`;
     }
 
     function openUnlockModal() {
@@ -1227,29 +1264,41 @@
     function redeemClientCode() {
       const code = document.getElementById("inpClientCode").value.trim().toUpperCase();
       const exhausted = JSON.parse(localStorage.getItem(STORAGE_KEYS.EXHAUSTED_CODES) || "[]");
-      if (exhausted.includes(code)) return alert("⚠️ Este código ya agotó sus 3 impresiones de planeación autorizadas.");
+      if (exhausted.includes(code)) return alert("⚠️ Este código ya agotó sus descargas de planeación autorizadas.");
       const db = getVipDatabase();
       if (!db[code]) {
-        const m = code.match(/^PMX-(08|20|40)S-(\d{2})P-([A-Z0-9]{4})-([A-Z0-9]{4})$/);
+        const m = code.match(/^PMX-(08|20|40|99)S-(\d{2})P-([A-Z0-9]{4})-([A-Z0-9]{4})$/);
         if (!m) return alert("❌ Formato de código inválido.");
         const [, pkgStr, pdfStr, nonceStr, sig] = m;
         if (sig !== computeCodeSignature(pkgStr, pdfStr, nonceStr)) return alert("❌ Código no válido.");
-        db[code] = { maxSessions: parseInt(pkgStr, 10), pdfCredits: parseInt(pdfStr, 10) };
+        const isUnlim = pkgStr === "99" || parseInt(pdfStr, 10) >= 99;
+        db[code] = {
+          maxSessions: isUnlim ? 40 : parseInt(pkgStr, 10),
+          pdfCredits: parseInt(pdfStr, 10),
+          cicloIlimitado: isUnlim
+        };
         saveVipDatabase(db);
       }
-      if (db[code].pdfCredits <= 0) return alert("⚠️ Sin descargas de planeación disponibles.");
+      const entry = db[code];
+      const isUnlim = isEntrySchoolUnlimited(entry);
+      if (!isUnlim && entry.pdfCredits <= 0) return alert("⚠️ Sin descargas de planeación disponibles.");
       localStorage.setItem(STORAGE_KEYS.ACTIVE_CODE, code);
       localStorage.setItem(STORAGE_KEYS.PURCHASE_UNLOCKED_BITACORAS, "TRUE");
-      selectSessionPackage(db[code].maxSessions);
+      selectSessionPackage(entry.maxSessions);
       refreshLicenseUI();
       closeUnlockModal();
-      alert(`✅ Código activado con éxito:\n• Tienes ${db[code].pdfCredits} descargas disponibles para tu Planeación.\n• Tus 2 Bitácoras Oficiales SEP han quedado liberadas de manera ILIMITADA.`);
+      alert(
+        isUnlim
+          ? "✅ Licencia de Ciclo Escolar Ilimitada activada:\n• Descargas y vistas previas de Planeación: ILIMITADAS.\n• Bitácoras Oficiales SEP: ILIMITADAS."
+          : `✅ Código activado con éxito:\n• Tienes ${entry.pdfCredits} descargas disponibles para tu Planeación.\n• Tus 2 Bitácoras Oficiales SEP han quedado liberadas de manera ILIMITADA.`
+      );
     }
 
     function hasActivePlanCredits() {
       const code = localStorage.getItem(STORAGE_KEYS.ACTIVE_CODE);
       const db = getVipDatabase();
-      return Boolean(code && db[code] && db[code].pdfCredits > 0);
+      if (!code || !db[code]) return false;
+      return isEntrySchoolUnlimited(db[code]) || db[code].pdfCredits > 0;
     }
 
     function hasUnlimitedBitacorasAccess() {
@@ -1259,21 +1308,26 @@
     function refreshLicenseUI() {
       const code = localStorage.getItem(STORAGE_KEYS.ACTIVE_CODE);
       const db = getVipDatabase();
+      const entry = code ? db[code] : null;
       const badge = document.getElementById("vipBadgeStatus");
       const txt = document.getElementById("licenseStatusText");
       const bitPill = document.getElementById("bitacoraAccessPill");
 
-      if (hasActivePlanCredits()) {
-        badge.textContent = `DESCARGAS PLAN: ${db[code].pdfCredits} | BITÁCORAS: ∞`;
-        txt.textContent = `${db[code].pdfCredits} DESCARGAS PLAN (${db[code].maxSessions} SES.) • BITÁCORAS ILIMITADAS`;
+      if (entry && isEntrySchoolUnlimited(entry)) {
+        badge.textContent = "DESCARGAS PLAN: ∞ | BITÁCORAS: ∞";
+        txt.textContent = "LICENCIA CICLO ESCOLAR ILIMITADA • BITÁCORAS ILIMITADAS";
+        txt.className = "text-xs font-extrabold text-emerald-400";
+      } else if (hasActivePlanCredits() && entry) {
+        badge.textContent = `DESCARGAS PLAN: ${entry.pdfCredits} | BITÁCORAS: ∞`;
+        txt.textContent = `${entry.pdfCredits} DESCARGAS PLAN (${entry.maxSessions} SES.) • BITÁCORAS ILIMITADAS`;
         txt.className = "text-xs font-extrabold text-emerald-400";
       } else if (hasUnlimitedBitacorasAccess()) {
-        badge.textContent = `DESCARGAS PLAN: 0 | BITÁCORAS: ∞`;
-        txt.textContent = `0 DESCARGAS PLAN • BITÁCORAS SEP ILIMITADAS ACTIVAS`;
+        badge.textContent = "DESCARGAS PLAN: 0 | BITÁCORAS: ∞";
+        txt.textContent = "0 DESCARGAS PLAN • BITÁCORAS SEP ILIMITADAS ACTIVAS";
         txt.className = "text-xs font-extrabold text-cyan-300";
       } else {
-        badge.textContent = `DESCARGAS PLAN: 0`;
-        txt.textContent = `REQUIERE CÓDIGO ACTIVO`;
+        badge.textContent = "DESCARGAS PLAN: 0";
+        txt.textContent = "REQUIERE CÓDIGO ACTIVO";
         txt.className = "text-xs font-extrabold text-amber-400";
       }
 
@@ -1291,6 +1345,11 @@
     function deductOnePlanningCredit() {
       const code = localStorage.getItem(STORAGE_KEYS.ACTIVE_CODE);
       const db = getVipDatabase();
+      if (!code || !db[code]) return;
+      if (isEntrySchoolUnlimited(db[code])) {
+        refreshLicenseUI();
+        return;
+      }
       db[code].pdfCredits -= 1;
       if (db[code].pdfCredits <= 0) {
         const ex = JSON.parse(localStorage.getItem(STORAGE_KEYS.EXHAUSTED_CODES) || "[]");
