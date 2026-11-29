@@ -944,7 +944,7 @@
 
     function parseCleanJSON(raw) {
       let clean = raw.trim();
-      if (clean.startsWith("```json")) clean = clean.replace(/^```json/, "").replace(/```$/, "").trim();
+      if (clean.startsWith("```json")) clean = clean.replace(/^```json/, "").replace(/```\$/, "").trim();
       else if (clean.startsWith("```")) clean = clean.replace(/^```/, "").replace(/```$/, "").trim();
       return JSON.parse(clean);
     }
@@ -2294,4 +2294,3 @@ Devuelve EXCLUSIVAMENTE un JSON con esta estructura:
   </script>
 </body>
 </html>
-
