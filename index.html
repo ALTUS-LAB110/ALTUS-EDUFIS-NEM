@@ -98,7 +98,7 @@
   <header class="hero-gradient text-white sticky top-0 z-40 shadow-xl border-b border-white/15 no-print">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-3">
-        <!-- 5 clics rápidos aquí para abrir el Panel Maestro (PIN: 28082021) -->
+        <!-- 5 clics rápidos aquí para abrir el Panel Maestro -->
         <button id="secretTriggerBtn" onclick="handleSecretCreatorClick()"
           class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 via-cyan-500 to-indigo-600 flex items-center justify-center font-display font-black text-base text-white shadow-lg select-none active:scale-95 transition">
           AEF
@@ -535,12 +535,12 @@
   </div>
 
   <!-- ========================================================== -->
-  <!-- MODAL OCULTO DEL ADMINISTRADOR (5 CLICS EN AEF • PIN 28082021) -->
+  <!-- MODAL OCULTO DEL ADMINISTRADOR (5 CLICS EN AEF)            -->
   <!-- ========================================================== -->
   <div id="masterModal" class="fixed inset-0 bg-slate-950/90 z-50 hidden items-center justify-center p-4 no-print">
     <div class="bg-slate-900 text-white rounded-3xl max-w-3xl w-full p-5 border-2 border-fuchsia-500 space-y-4 max-h-[90vh] overflow-y-auto text-xs">
       <div class="flex justify-between items-center border-b border-slate-700 pb-2">
-        <h3 class="font-display font-black text-base text-fuchsia-300">⚙️ Panel Maestro Exclusivo (PIN Activo: 28082021)</h3>
+        <h3 class="font-display font-black text-base text-fuchsia-300">⚙️ Panel Maestro Exclusivo</h3>
         <button onclick="closeMasterModal()" class="font-bold text-slate-400">✕</button>
       </div>
 
@@ -565,9 +565,9 @@
       </div>
 
       <div class="p-3.5 rounded-xl bg-slate-800 border border-fuchsia-500/40 space-y-2">
-        <label class="font-extrabold text-fuchsia-300 uppercase block">2. Cambiar Contraseña de este Panel Maestro (Actual por defecto: 28082021)</label>
+        <label class="font-extrabold text-fuchsia-300 uppercase block">2. Cambiar Contraseña de este Panel Maestro</label>
         <div class="flex gap-2">
-          <input id="inpNewMasterPass" type="text" value="28082021" placeholder="Nueva contraseña del panel..." class="flex-1 rounded-lg bg-slate-950 border border-slate-700 px-3 py-1.5 font-mono text-white" />
+          <input id="inpNewMasterPass" type="text" placeholder="Nueva contraseña del panel..." class="flex-1 rounded-lg bg-slate-950 border border-slate-700 px-3 py-1.5 font-mono text-white" />
           <button onclick="updateMasterPassword()" class="px-3 py-1.5 rounded-lg bg-fuchsia-500 text-white font-extrabold">Actualizar Clave</button>
         </div>
       </div>
@@ -874,7 +874,6 @@
 
     function initApp() {
       migratePreviousKeysIfNeeded();
-      // Sincroniza el PIN maestro a 28082021 para garantizar acceso inmediato
       localStorage.setItem(STORAGE_KEYS.MASTER_PASS, DEFAULT_MASTER_PIN);
       if (!localStorage.getItem(STORAGE_KEYS.VIP_DB)) {
         const sig = computeCodeSignature("08", "03", "7K9M");
@@ -896,7 +895,7 @@
     async function callInternalPedagogicalEngine(systemInstruction, userPrompt) {
       const apiKey = (localStorage.getItem(STORAGE_KEYS.API_KEY) || PRE_EMBEDDED_ENGINE_KEY || "").trim();
       if (!apiKey) {
-        throw new Error("El motor metodológico requiere activación inicial en el Panel Maestro.");
+        throw new Error("Falta la llave del motor: abre el Panel Maestro (5 toques en AEF), guárdala o descarga el HTML con la llave pre-incrustada.");
       }
       let provider = localStorage.getItem(STORAGE_KEYS.AI_PROVIDER) || PRE_EMBEDDED_PROVIDER || "AUTO";
       if (provider === "AUTO") {
@@ -921,9 +920,9 @@
           })
         });
         const data = await res.json();
-        if (data.error) throw new Error("Servicio temporalmente ocupado. Intente nuevamente.");
+        if (data.error) throw new Error("El motor externo rechazó la solicitud o no tiene saldo/créditos activos.");
         const raw = data?.choices?.[0]?.message?.content;
-        if (!raw) throw new Error("Sin respuesta del servidor.");
+        if (!raw) throw new Error("No se recibió respuesta del motor; revisa tu conexión o llave en el Panel Maestro.");
         return parseCleanJSON(raw);
       } else {
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
@@ -935,9 +934,9 @@
           })
         });
         const data = await res.json();
-        if (data.error) throw new Error("Servicio temporalmente ocupado. Verifique su conexión.");
+        if (data.error) throw new Error("El motor externo rechazó la solicitud o no tiene saldo/créditos activos.");
         const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!raw) throw new Error("Sin respuesta del servidor.");
+        if (!raw) throw new Error("No se recibió respuesta del motor; revisa tu conexión o llave en el Panel Maestro.");
         return parseCleanJSON(raw);
       }
     }
@@ -1025,7 +1024,7 @@
     }
 
     // =========================================================================
-    // 5. PANEL MAESTRO (PIN 28082021), CÓDIGOS VIP Y EDITOR POR BLOQUES
+    // 5. PANEL MAESTRO, CÓDIGOS VIP Y EDITOR POR BLOQUES
     // =========================================================================
     function getVipDatabase() {
       try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.VIP_DB)) || {}; } catch { return {}; }
@@ -1048,7 +1047,9 @@
           localStorage.setItem(STORAGE_KEYS.MASTER_PASS, inputPass);
           document.getElementById("creatorTopBtn").classList.remove("hidden");
           openMasterCreatorModal();
-        } else if (inputPass !== null) alert("❌ Clave incorrecta. El PIN configurado es 28082021.");
+        } else if (inputPass !== null) {
+          alert("❌ Clave incorrecta.");
+        }
       }
     }
 
@@ -1102,10 +1103,9 @@
       const p = document.getElementById("inpNewMasterPass").value.trim();
       if (p.length < 4) return alert("⚠️ Usa al menos 4 caracteres.");
       localStorage.setItem(STORAGE_KEYS.MASTER_PASS, p);
-      alert(`✅ Contraseña del Panel Maestro actualizada a: ${p}`);
+      alert("✅ Contraseña del Panel Maestro actualizada.");
     }
 
-    // Editor de Código por Bloques desde el Panel Maestro
     function getDefaultCodeBlockValue(target) {
       if (target === "PRINT_CSS") {
         return document.getElementById("dynamicPrintStyles")?.textContent.trim() || "";
