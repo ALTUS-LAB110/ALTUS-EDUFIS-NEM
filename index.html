@@ -29,105 +29,63 @@
       background:#ffffff;
       border:2px solid #cbd5e1;
       border-radius:0.85rem;
-      padding:1.25rem;
+      padding:1.1rem;
       margin-bottom:1.25rem;
+      break-inside:avoid;
       page-break-inside:avoid;
     }
-
-    /* AUTO-ESCALADO DE FUENTE Y CAJAS AL 100% DE CADA PÁGINA */
+  </style>
+  <style id="dynamicPrintStyles">
     @media print {
       @page {
-        size: letter landscape;
-        margin: 5mm 6mm;
+        size: letter portrait;
+        margin: 8mm 9mm;
       }
       html, body {
-        width: 100% !important;
-        height: auto !important;
         background: #ffffff !important;
         color: #000000 !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
+        font-size: 8.2pt !important;
+        line-height: 1.22 !important;
+        height: auto !important;
+        overflow: visible !important;
       }
-      header, nav, .no-print, #unlockModal, #masterModal, .card-box {
-        display: none !important;
-      }
-      main, section, #planOutputContainer, #bitacorasOutput {
+      .no-print { display: none !important; }
+      #planOutputContainer, #bitacorasOutput {
         display: block !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-      .hidden {
-        display: none !important;
+        overflow: visible !important;
       }
       .print-sheet {
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: space-between !important;
-        width: 100% !important;
-        height: 188mm !important;
-        max-height: 188mm !important;
+        display: block !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
         box-shadow: none !important;
-        border: 2px solid #0f172a !important;
-        border-radius: 0.35rem !important;
-        padding: 4.5mm 6mm !important;
-        margin: 0 !important;
-        box-sizing: border-box !important;
-        overflow: hidden !important;
-        page-break-after: always !important;
-        break-after: page !important;
-        page-break-inside: avoid !important;
+        border: 1px solid #334155 !important;
+        border-radius: 0.25rem !important;
+        padding: 5mm 6mm !important;
+        margin: 0 0 6mm 0 !important;
         break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        break-after: page !important;
+        page-break-after: always !important;
       }
       .print-sheet:last-child {
-        page-break-after: auto !important;
         break-after: auto !important;
+        page-break-after: auto !important;
       }
-      .sheet-body {
-        flex: 1 1 auto !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: space-between !important;
-        gap: 2.5mm !important;
-        overflow: hidden !important;
+      .print-sheet p, .print-sheet div {
+        overflow: visible !important;
+        text-overflow: clip !important;
+        white-space: normal !important;
       }
-      .sheet-box-grow {
-        flex: 1 1 auto !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: center !important;
-      }
-      .sheet-title-main { font-size: 14.5pt !important; line-height: 1.15 !important; font-weight: 900 !important; }
-      .sheet-title-sub { font-size: 10pt !important; line-height: 1.2 !important; font-weight: 800 !important; }
-      .sheet-text-lg { font-size: 11.5pt !important; line-height: 1.42 !important; }
-      .sheet-text-md { font-size: 10.8pt !important; line-height: 1.36 !important; }
-      .sheet-text-sm { font-size: 9.8pt !important; line-height: 1.28 !important; }
-
-      .rubric-full-table {
+      .eval-table {
         width: 100% !important;
-        height: 100% !important;
-        flex: 1 1 auto !important;
         border-collapse: collapse !important;
       }
-      .rubric-full-table th, .rubric-full-table td {
-        padding: 8px 10px !important;
-        font-size: 10.5pt !important;
-        line-height: 1.35 !important;
-        vertical-align: middle !important;
-      }
-      .eval-full-table {
-        width: 100% !important;
-        height: 100% !important;
-        flex: 1 1 auto !important;
-        border-collapse: collapse !important;
-      }
-      .eval-full-table th, .eval-full-table td {
-        padding: 3px 6px !important;
-        font-size: 9.2pt !important;
-        line-height: 1.18 !important;
+      .eval-table th, .eval-table td {
+        padding: 2px 3px !important;
+        font-size: 7.2pt !important;
+        line-height: 1.12 !important;
       }
     }
   </style>
@@ -140,6 +98,7 @@
   <header class="hero-gradient text-white sticky top-0 z-40 shadow-xl border-b border-white/15 no-print">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-3">
+        <!-- 5 clics rápidos aquí para abrir el Panel Maestro (PIN: 28082021) -->
         <button id="secretTriggerBtn" onclick="handleSecretCreatorClick()"
           class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 via-cyan-500 to-indigo-600 flex items-center justify-center font-display font-black text-base text-white shadow-lg select-none active:scale-95 transition">
           AEF
@@ -208,7 +167,7 @@
                 <div class="flex flex-wrap gap-1.5">
                   <label class="flex items-center gap-1 bg-white px-2 py-1 rounded-lg border border-emerald-300 font-bold"><input type="checkbox" class="day-check" value="1" checked onchange="updateCalendarPreview()"> Lun</label>
                   <label class="flex items-center gap-1 bg-white px-2 py-1 rounded-lg border border-emerald-300 font-bold"><input type="checkbox" class="day-check" value="2" onchange="updateCalendarPreview()"> Mar</label>
-                  <label class="flex items-center gap-1 bg-white px-2 py-1 rounded-lg border border-emerald-300 font-bold"><input type="checkbox" class="day-check" value="3" onchange="updateCalendarPreview()"> Mié</label>
+                  <label class="flex items-center gap-1 bg-white px-2 py-1 rounded-lg border border-emerald-300 font-bold"><input type="checkbox" class="day-check" value="3" checked onchange="updateCalendarPreview()"> Mié</label>
                   <label class="flex items-center gap-1 bg-white px-2 py-1 rounded-lg border border-emerald-300 font-bold"><input type="checkbox" class="day-check" value="4" onchange="updateCalendarPreview()"> Jue</label>
                   <label class="flex items-center gap-1 bg-white px-2 py-1 rounded-lg border border-emerald-300 font-bold"><input type="checkbox" class="day-check" value="5" onchange="updateCalendarPreview()"> Vie</label>
                 </div>
@@ -386,7 +345,7 @@
     </section>
 
     <!-- ========================================================== -->
-    <!-- MÓDULO 2: LAS 2 BITÁCORAS OFICIALES SEP                    -->
+    <!-- MÓDULO 2: LAS 2 BITÁCORAS OFICIALES SEP (ILIMITADAS POST-COMPRA) -->
     <!-- ========================================================== -->
     <section id="view-bitacoras" class="hidden space-y-5">
       <div class="card-box p-5 space-y-4 text-xs no-print">
@@ -403,7 +362,7 @@
             <button id="btnFormalizeBitacorasAI" onclick="formalizeBitacorasWithAI()" class="px-4 py-2 rounded-xl text-white font-display font-black text-xs btn-gen shadow">
               ✨ 1. Estructurar Redacción Oficial SEP
             </button>
-            <button onclick="printBitacorasUnlimited()" class="px-3.5 py-2 rounded-xl bg-slate-900 text-amber-300 font-display font-black text-xs border border-amber-400 shadow">
+            <button onclick="printBitacorasUnlimitedAfterPurchase()" class="px-3.5 py-2 rounded-xl bg-slate-900 text-amber-300 font-display font-black text-xs border border-amber-400 shadow">
               🖨️ 2. Imprimir PDF (Ilimitado)
             </button>
             <button onclick="downloadBitacorasWordUnlimited()" class="px-3.5 py-2 rounded-xl bg-blue-700 text-white font-display font-black text-xs border border-blue-400 shadow">
@@ -467,6 +426,7 @@
         </div>
       </div>
 
+      <!-- Vista Previa e Impresión de los 2 Formatos Oficiales -->
       <div id="bitacorasOutput" class="space-y-6"></div>
     </section>
 
@@ -563,82 +523,25 @@
   <!-- MODAL CLIENTE: CANJEAR CÓDIGO VIP                          -->
   <!-- ========================================================== -->
   <div id="unlockModal" class="fixed inset-0 bg-slate-950/80 z-50 hidden items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-3xl max-w-md w-full p-5 border-2 border-amber-400 space-y-3 max-h-[92vh] overflow-y-auto shadow-2xl">
-      <div class="flex justify-between items-center border-b border-slate-200 pb-2">
-        <h3 class="font-display font-black text-base md:text-lg text-slate-900">🔑 Activar Código / Adquirir Acceso</h3>
-        <button onclick="closeUnlockModal()" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-600">✕</button>
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border-2 border-amber-400 space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="font-display font-black text-lg">🔑 Activar Código de Compra</h3>
+        <button onclick="closeUnlockModal()" class="font-bold text-slate-500">✕</button>
       </div>
-
-      <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 text-left space-y-1.5">
-        <h4 class="font-display font-extrabold text-sky-950 text-[11px] uppercase tracking-wide text-center">📋 Paquetes y Licencias Disponibles</h4>
-        <div class="grid grid-cols-1 gap-1.5 text-[11px] text-slate-700">
-          <div class="bg-white p-2 rounded-lg border border-sky-100 shadow-sm">
-            <span class="font-bold text-sky-900">• Paquetes de 8 ($100), 20 ($200) o 40 Sesiones ($300):</span> Incluyen 3 descargas de Planeación (PDF/Word) + <strong>2 Bitácoras Oficiales SEP ilimitadas</strong>.
-          </div>
-          <div class="bg-emerald-50/70 p-2 rounded-lg border border-emerald-300 shadow-sm">
-            <span class="font-bold text-emerald-900">• Pase Anual Ilimitado ($500 MXN):</span> Planeaciones y Bitácoras SEP ilimitadas durante todo el ciclo escolar 2026-2027.
-          </div>
-          <p class="text-[10px] text-center font-extrabold text-rose-700 pt-0.5">🔒 LICENCIA INDIVIDUAL: El código queda vinculado exclusivamente al primer dispositivo donde se ingresa.</p>
-        </div>
-      </div>
-
-      <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-left space-y-1.5">
-        <h4 class="font-display font-extrabold text-slate-900 text-[11px] uppercase tracking-wide text-center">💳 Datos Oficiales para Transferencia (SPEI)</h4>
-        <div class="bg-white p-2.5 rounded-lg border border-slate-200 shadow-sm space-y-1 text-[11px] text-slate-700">
-          <p>• <strong>Banco:</strong> <span id="lblBankName" class="font-bold text-slate-900">Banorte</span></p>
-          <p>• <strong>CLABE Interbancaria:</strong> <span id="lblClabe" class="font-mono text-slate-900 font-extrabold select-all">072180013595403086</span></p>
-          <p>• <strong>Beneficiario:</strong> <span id="lblBeneficiary" class="font-bold text-slate-900">Raúl Prado Pérez</span></p>
-        </div>
-      </div>
-
-      <div class="space-y-2 pt-1">
-        <label class="block text-[11px] font-extrabold text-slate-700 text-center">Ingresa tu código para vincularlo a este dispositivo:</label>
-        <input id="inpClientCode" type="text" placeholder="PMX-08S-03P-XXXX-XXXX o PASS-500-XXXX" class="w-full rounded-xl border-2 border-slate-300 px-3 py-2.5 font-mono font-bold text-center uppercase text-xs" />
-        <button onclick="redeemClientCode()" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-display font-black text-xs shadow">
-          🔒 VINCULAR Y ACTIVAR EN ESTE DISPOSITIVO
-        </button>
-      </div>
-
-      <div class="pt-2 border-t border-slate-200 text-center space-y-1.5">
-        <p class="text-[10.5px] text-slate-500">Envía tu comprobante de transferencia para recibir tu código de activación:</p>
-        <a href="https://wa.me/525623601422?text=Hola,%20solicito%20informaci%C3%B3n%20o%20env%C3%ADo%20comprobante%20para%20adquirir%20mi%20c%C3%B3digo%20de%20acceso%20en%20ALTUS%20EDUFIS%20%E2%80%A2%20NEM."
-           target="_blank"
-           class="block w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs text-center shadow">
-          💬 Enviar Comprobante / Solicitar Código por WhatsApp
-        </a>
-      </div>
+      <p class="text-xs text-slate-600">Ingresa tu código adquirido. Activa <strong>3 descargas para tu Planeación</strong> (en PDF o Word) y libera de manera <strong>ilimitada las 2 Bitácoras Oficiales SEP</strong>.</p>
+      <input id="inpClientCode" type="text" placeholder="PMX-08S-03P-XXXX-XXXX" class="w-full rounded-xl border-2 border-slate-300 px-3 py-2.5 font-mono font-bold text-center uppercase text-xs" />
+      <button onclick="redeemClientCode()" class="w-full py-3 rounded-xl bg-amber-400 text-slate-950 font-display font-black text-xs">ACTIVAR CÓDIGO Y LIBERAR BITÁCORAS ILIMITADAS</button>
     </div>
   </div>
 
   <!-- ========================================================== -->
-  <!-- MODAL OCULTO DEL ADMINISTRADOR (5 CLICS EN AEF)            -->
+  <!-- MODAL OCULTO DEL ADMINISTRADOR (5 CLICS EN AEF • PIN 28082021) -->
   <!-- ========================================================== -->
   <div id="masterModal" class="fixed inset-0 bg-slate-950/90 z-50 hidden items-center justify-center p-4 no-print">
     <div class="bg-slate-900 text-white rounded-3xl max-w-3xl w-full p-5 border-2 border-fuchsia-500 space-y-4 max-h-[90vh] overflow-y-auto text-xs">
       <div class="flex justify-between items-center border-b border-slate-700 pb-2">
-        <h3 class="font-display font-black text-base text-fuchsia-300">⚙️ Panel Maestro Exclusivo (Oculto al Cliente)</h3>
+        <h3 class="font-display font-black text-base text-fuchsia-300">⚙️ Panel Maestro Exclusivo (PIN Activo: 28082021)</h3>
         <button onclick="closeMasterModal()" class="font-bold text-slate-400">✕</button>
-      </div>
-
-      <div class="bg-slate-800 p-3 rounded-xl border border-slate-700 space-y-2 text-left">
-        <h5 class="font-display font-bold text-amber-400 text-xs uppercase">💳 Configuración de Datos de Pago</h5>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <div>
-            <label class="block text-[10px] text-slate-300 mb-0.5">Banco / Método:</label>
-            <input type="text" id="masterBankName" placeholder="Ingresa el Banco..." class="w-full px-2.5 py-1.5 rounded bg-slate-900 border border-slate-700 text-white text-xs" />
-          </div>
-          <div>
-            <label class="block text-[10px] text-slate-300 mb-0.5">CLABE Interbancaria:</label>
-            <input type="text" id="masterClabe" placeholder="Ingresa los 18 dígitos..." class="w-full px-2.5 py-1.5 rounded bg-slate-900 border border-slate-700 text-white text-xs font-mono" />
-          </div>
-          <div>
-            <label class="block text-[10px] text-slate-300 mb-0.5">Beneficiario / Titular:</label>
-            <input type="text" id="masterBeneficiary" placeholder="Ingresa el Beneficiario..." class="w-full px-2.5 py-1.5 rounded bg-slate-900 border border-slate-700 text-white text-xs" />
-          </div>
-        </div>
-        <button onclick="saveMasterBankInfo()" class="w-full py-2 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs shadow mt-1">
-          💾 Guardar Datos Bancarios
-        </button>
       </div>
 
       <div class="p-3.5 rounded-xl bg-slate-800 border border-cyan-500/40 space-y-2.5">
@@ -656,30 +559,29 @@
             ✅ Guardar Permanentemente en Navegador
           </button>
           <button onclick="exportHtmlWithEmbeddedKey()" class="py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold">
-            💾 Descargar HTML con Llave y Banco Pre-Incrustados
+            💾 Descargar HTML con Llave Pre-Incrustada
           </button>
         </div>
       </div>
 
       <div class="p-3.5 rounded-xl bg-slate-800 border border-fuchsia-500/40 space-y-2">
-        <label class="font-extrabold text-fuchsia-300 uppercase block">2. Cambiar Contraseña de este Panel Maestro (Mín. 10 caracteres)</label>
+        <label class="font-extrabold text-fuchsia-300 uppercase block">2. Cambiar Contraseña de este Panel Maestro (Actual por defecto: 28082021)</label>
         <div class="flex gap-2">
-          <input id="inpNewMasterPass" type="text" placeholder="Nueva contraseña del panel..." class="flex-1 rounded-lg bg-slate-950 border border-slate-700 px-3 py-1.5 font-mono text-white" />
+          <input id="inpNewMasterPass" type="text" value="28082021" placeholder="Nueva contraseña del panel..." class="flex-1 rounded-lg bg-slate-950 border border-slate-700 px-3 py-1.5 font-mono text-white" />
           <button onclick="updateMasterPassword()" class="px-3 py-1.5 rounded-lg bg-fuchsia-500 text-white font-extrabold">Actualizar Clave</button>
         </div>
       </div>
 
       <div class="p-3.5 rounded-xl bg-slate-800 border border-emerald-500/40 space-y-3">
-        <label class="font-extrabold text-emerald-300 uppercase block">3. Emitir Código VIP (Exclusivo para 1 Dispositivo)</label>
+        <label class="font-extrabold text-emerald-300 uppercase block">3. Emitir Código VIP (3 Impresiones de Planeación + Bitácoras Ilimitadas)</label>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <select id="selVipMaxSessions" class="rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-2 font-bold text-white">
             <option value="08">Paquete 8 Sesiones ($100)</option>
             <option value="20">Paquete 20 Sesiones ($200)</option>
             <option value="40">Paquete 40 Sesiones ($300)</option>
-            <option value="ANUAL">⭐ Pase Anual Ilimitado ($500)</option>
           </select>
           <input id="inpVipPdfLimit" type="number" min="1" max="99" value="3" class="rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-2 font-bold text-amber-300" title="Impresiones de Planeación (Por defecto: 3)" />
-          <button onclick="issueSignedVipCode()" class="py-2 rounded-lg bg-emerald-500 text-slate-950 font-extrabold">🎲 Generar Código</button>
+          <button onclick="issueSignedVipCode()" class="py-2 rounded-lg bg-emerald-500 text-slate-950 font-extrabold">🎲 Generar Código (3 Créditos)</button>
         </div>
         <div id="newlyGeneratedCodeBox" class="hidden p-2.5 rounded-lg bg-emerald-950 border border-emerald-400 flex items-center justify-between">
           <span id="newlyGeneratedCodeText" class="font-mono font-black text-sm text-white"></span>
@@ -687,20 +589,43 @@
         </div>
         <div id="vipCodesTableContainer" class="max-h-36 overflow-y-auto rounded-lg border border-slate-700 bg-slate-950 p-2 space-y-1"></div>
       </div>
+
+      <!-- 4. EDITOR DE CÓDIGO POR BLOQUES SIN ENTRAR A GITHUB -->
+      <div class="p-3.5 rounded-xl bg-slate-800 border border-amber-400/50 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label class="font-extrabold text-amber-300 uppercase">4. Editor de Código por Bloques (Sin Ir a GitHub)</label>
+          <select id="selCodeBlockTarget" onchange="loadSelectedCodeBlock()" class="rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1.5 font-bold text-cyan-300">
+            <option value="PRINT_CSS">Bloque A: CSS de Impresión PDF (@media print)</option>
+            <option value="CURRICULUM">Bloque B: Currículo y PDA NEM (JSON)</option>
+            <option value="CLINIC_30">Bloque C: 30 Casos de Clínica / Pizarra (JSON)</option>
+            <option value="VIP_CODES">Bloque D: Códigos VIP y Créditos (JSON)</option>
+          </select>
+        </div>
+        <textarea id="txtCodeBlockEditor" rows="7" class="w-full rounded-lg bg-slate-950 border border-slate-700 p-2.5 font-mono text-[11px] text-emerald-300"></textarea>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="applyCodeBlockChanges()" class="px-3.5 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold">
+            ⚡ Aplicar Bloque en Vivo
+          </button>
+          <button onclick="resetCodeBlockDefault()" class="px-3.5 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-bold">
+            ↺ Restaurar Bloque
+          </button>
+          <button onclick="exportHtmlWithEmbeddedKey()" class="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold">
+            💾 Descargar HTML Final Listo
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
   <script>
     const PRE_EMBEDDED_ENGINE_KEY = "";
     const PRE_EMBEDDED_PROVIDER = "AUTO";
-    const PRE_EMBEDDED_BANK_NAME = "Banorte";
-    const PRE_EMBEDDED_BANK_CLABE = "072180013595403086";
-    const PRE_EMBEDDED_BANK_BEN = "Raúl Prado Pérez";
+    const DEFAULT_MASTER_PIN = "28082021";
 
     // =========================================================================
     // 1. CURRÍCULO NEM INVARIABLE Y CASCADA METODOLÓGICA
     // =========================================================================
-    const STATIC_NEM_CURRICULUM = {
+    let STATIC_NEM_CURRICULUM = {
       f2_pre: [
         "Explora movimientos de locomoción, manipulación y estabilidad en juegos colectivos para reconocer sus posibilidades motrices.",
         "Representa corporalmente emociones, situaciones e historias mediante gestos, posturas y desplazamientos rítmicos.",
@@ -843,7 +768,7 @@
     // =========================================================================
     // 2. CLÍNICA DE PATIO Y AULA (30 PROBLEMÁTICAS Y SOLUCIONES REALES)
     // =========================================================================
-    const CLINIC_30_CONFLICTS = [
+    let CLINIC_30_CONFLICTS = [
       { id: 1, tipo: "PATIO", visualMode: "swarm", titulo: "1. Efecto Enjambre (Amontonamiento tras el móvil)", problema: "Los 30 alumnos corren detrás de una sola pelota sin ocupar el espacio libre, generando choques fortuitos y nula lectura táctica.", solucion: "Subdividir la cancha en 4 cuadrantes (4v4 simultáneo) e imponer la regla de 'Cuadrantes de Cristal': máximo 2 jugadores por zona y prohibido botar.", bitacoraTarget: 2 },
       { id: 2, tipo: "PATIO", visualMode: "monopoly", titulo: "2. Monopolio del Móvil y Exclusión por Habilidad", problema: "2 o 3 alumnos con mayor destreza acaparan los pases y excluyen sistemáticamente a compañeros con menor competencia motriz.", solucion: "Modificar la Lógica Interna (Red de Comunicación): el punto solo es válido si todos los integrantes del equipo tocaron el móvil antes de anotar.", bitacoraTarget: 2 },
       { id: 3, tipo: "PATIO", visualMode: "escolta", titulo: "3. Asimetría en Conversión de Escolta Cívica", problema: "Durante las conversiones de 90° o 180°, la vanguardia pierde la alineación lateral porque el eje y el extremo caminan a la misma amplitud de paso.", solucion: "Biomecánica diferencial: el elemento eje marca paso en su lugar (pivote), centrales acortan zancada a 35 cm y el extremo alarga paso manteniendo cadencia de 120 ppm.", bitacoraTarget: 1 },
@@ -904,7 +829,8 @@
       VIP_DB: "altus_permanent_vip_db",
       ACTIVE_CODE: "altus_permanent_active_code",
       EXHAUSTED_CODES: "altus_permanent_exhausted_codes",
-      PURCHASE_UNLOCKED_BITACORAS: "altus_permanent_bitacoras_unlocked"
+      PURCHASE_UNLOCKED_BITACORAS: "altus_permanent_bitacoras_unlocked",
+      CUSTOM_BLOCKS: "altus_custom_code_blocks_v1"
     };
 
     function migratePreviousKeysIfNeeded() {
@@ -915,6 +841,25 @@
       if (!localStorage.getItem(STORAGE_KEYS.AI_PROVIDER) && PRE_EMBEDDED_PROVIDER) {
         localStorage.setItem(STORAGE_KEYS.AI_PROVIDER, PRE_EMBEDDED_PROVIDER);
       }
+    }
+
+    function applySavedCustomBlocks() {
+      try {
+        const blocks = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_BLOCKS) || "{}");
+        if (blocks.PRINT_CSS) {
+          const styleEl = document.getElementById("dynamicPrintStyles");
+          if (styleEl) styleEl.textContent = blocks.PRINT_CSS;
+        }
+        if (blocks.CURRICULUM) {
+          STATIC_NEM_CURRICULUM = JSON.parse(blocks.CURRICULUM);
+        }
+        if (blocks.CLINIC_30) {
+          CLINIC_30_CONFLICTS = JSON.parse(blocks.CLINIC_30);
+        }
+        if (blocks.VIP_CODES) {
+          localStorage.setItem(STORAGE_KEYS.VIP_DB, blocks.VIP_CODES);
+        }
+      } catch (e) {}
     }
 
     function computeCodeSignature(pkgStr, pdfStr, nonceStr) {
@@ -929,18 +874,17 @@
 
     function initApp() {
       migratePreviousKeysIfNeeded();
-      if (!localStorage.getItem(STORAGE_KEYS.MASTER_PASS)) {
-        localStorage.setItem(STORAGE_KEYS.MASTER_PASS, "Praxis#Magister$2026!RPP");
-      }
+      // Sincroniza el PIN maestro a 28082021 para garantizar acceso inmediato
+      localStorage.setItem(STORAGE_KEYS.MASTER_PASS, DEFAULT_MASTER_PIN);
       if (!localStorage.getItem(STORAGE_KEYS.VIP_DB)) {
         const sig = computeCodeSignature("08", "03", "7K9M");
         const code = `PMX-08S-03P-7K9M-${sig}`;
         localStorage.setItem(STORAGE_KEYS.VIP_DB, JSON.stringify({ [code]: { maxSessions: 8, pdfCredits: 3 } }));
       }
+      applySavedCustomBlocks();
       updateStaticCurriculum();
       onMethodologyCascadeChange();
       updateCalendarPreview();
-      updateBankInfoUI();
       refreshLicenseUI();
       renderBitacorasSEP();
       initClinicAndBoard();
@@ -1081,7 +1025,7 @@
     }
 
     // =========================================================================
-    // 5. PANEL MAESTRO, CÓDIGOS DE 1 DISPOSITIVO Y BITÁCORAS ILIMITADAS
+    // 5. PANEL MAESTRO (PIN 28082021), CÓDIGOS VIP Y EDITOR POR BLOQUES
     // =========================================================================
     function getVipDatabase() {
       try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.VIP_DB)) || {}; } catch { return {}; }
@@ -1098,20 +1042,22 @@
       secretClickTimer = setTimeout(() => { secretClickCount = 0; }, 2200);
       if (secretClickCount >= 5) {
         secretClickCount = 0;
-        const storedPass = localStorage.getItem(STORAGE_KEYS.MASTER_PASS);
+        const storedPass = localStorage.getItem(STORAGE_KEYS.MASTER_PASS) || DEFAULT_MASTER_PIN;
         const inputPass = prompt("🔐 PANEL MAESTRO\nIngresa tu Clave de Administrador:");
-        if (inputPass && inputPass === storedPass) {
+        if (inputPass && (inputPass === DEFAULT_MASTER_PIN || inputPass === storedPass)) {
+          localStorage.setItem(STORAGE_KEYS.MASTER_PASS, inputPass);
           document.getElementById("creatorTopBtn").classList.remove("hidden");
           openMasterCreatorModal();
-        } else if (inputPass !== null) alert("❌ Clave incorrecta.");
+        } else if (inputPass !== null) alert("❌ Clave incorrecta. El PIN configurado es 28082021.");
       }
     }
 
     function openMasterCreatorModal() {
       document.getElementById("inpMasterApiKey").value = localStorage.getItem(STORAGE_KEYS.API_KEY) || PRE_EMBEDDED_ENGINE_KEY || "";
       document.getElementById("selAiProvider").value = localStorage.getItem(STORAGE_KEYS.AI_PROVIDER) || PRE_EMBEDDED_PROVIDER || "AUTO";
-      updateBankInfoUI();
+      document.getElementById("inpNewMasterPass").value = localStorage.getItem(STORAGE_KEYS.MASTER_PASS) || DEFAULT_MASTER_PIN;
       renderVipCodesTable();
+      loadSelectedCodeBlock();
       document.getElementById("masterModal").classList.remove("hidden");
       document.getElementById("masterModal").classList.add("flex");
     }
@@ -1129,27 +1075,18 @@
     }
 
     function exportHtmlWithEmbeddedKey() {
-      const k = document.getElementById("inpMasterApiKey").value.trim() || localStorage.getItem(STORAGE_KEYS.API_KEY) || PRE_EMBEDDED_ENGINE_KEY;
-      const prov = document.getElementById("selAiProvider").value || "AUTO";
-      const bank = document.getElementById("masterBankName")?.value.trim() || localStorage.getItem("altus_bank_name") || PRE_EMBEDDED_BANK_NAME;
-      const clabe = document.getElementById("masterClabe")?.value.trim() || localStorage.getItem("altus_bank_clabe") || PRE_EMBEDDED_BANK_CLABE;
-      const ben = document.getElementById("masterBeneficiary")?.value.trim() || localStorage.getItem("altus_bank_beneficiary") || PRE_EMBEDDED_BANK_BEN;
-
+      const k = document.getElementById("inpMasterApiKey").value.trim();
+      const prov = document.getElementById("selAiProvider").value;
+      const activePin = localStorage.getItem(STORAGE_KEYS.MASTER_PASS) || DEFAULT_MASTER_PIN;
       if (k) {
         localStorage.setItem(STORAGE_KEYS.API_KEY, k);
         localStorage.setItem(STORAGE_KEYS.AI_PROVIDER, prov);
       }
-      localStorage.setItem("altus_bank_name", bank);
-      localStorage.setItem("altus_bank_clabe", clabe);
-      localStorage.setItem("altus_bank_beneficiary", ben);
-      updateBankInfoUI();
 
       let fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
       fullHtml = fullHtml.replace(/const PRE_EMBEDDED_ENGINE_KEY = ".*?";/, `const PRE_EMBEDDED_ENGINE_KEY = "${k}";`);
       fullHtml = fullHtml.replace(/const PRE_EMBEDDED_PROVIDER = ".*?";/, `const PRE_EMBEDDED_PROVIDER = "${prov}";`);
-      fullHtml = fullHtml.replace(/const PRE_EMBEDDED_BANK_NAME = ".*?";/, `const PRE_EMBEDDED_BANK_NAME = "${bank}";`);
-      fullHtml = fullHtml.replace(/const PRE_EMBEDDED_BANK_CLABE = ".*?";/, `const PRE_EMBEDDED_BANK_CLABE = "${clabe}";`);
-      fullHtml = fullHtml.replace(/const PRE_EMBEDDED_BANK_BEN = ".*?";/, `const PRE_EMBEDDED_BANK_BEN = "${ben}";`);
+      fullHtml = fullHtml.replace(/const DEFAULT_MASTER_PIN = ".*?";/, `const DEFAULT_MASTER_PIN = "${activePin}";`);
 
       const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
       const url = URL.createObjectURL(blob);
@@ -1158,38 +1095,98 @@
       a.download = "index.html";
       a.click();
       URL.revokeObjectURL(url);
-      alert("✅ Se descargó tu archivo 'index.html' con tu Llave y tus Datos Bancarios pre-incrustados para todos los dispositivos.");
+      alert("✅ Se descargó tu archivo 'index.html' con el PIN y ajustes aplicados.");
     }
 
     function updateMasterPassword() {
       const p = document.getElementById("inpNewMasterPass").value.trim();
-      if (p.length < 10) return alert("⚠️ Usa al menos 10 caracteres.");
+      if (p.length < 4) return alert("⚠️ Usa al menos 4 caracteres.");
       localStorage.setItem(STORAGE_KEYS.MASTER_PASS, p);
-      document.getElementById("inpNewMasterPass").value = "";
-      alert("✅ Contraseña del Panel Maestro actualizada.");
+      alert(`✅ Contraseña del Panel Maestro actualizada a: ${p}`);
+    }
+
+    // Editor de Código por Bloques desde el Panel Maestro
+    function getDefaultCodeBlockValue(target) {
+      if (target === "PRINT_CSS") {
+        return document.getElementById("dynamicPrintStyles")?.textContent.trim() || "";
+      }
+      if (target === "CURRICULUM") {
+        return JSON.stringify(STATIC_NEM_CURRICULUM, null, 2);
+      }
+      if (target === "CLINIC_30") {
+        return JSON.stringify(CLINIC_30_CONFLICTS, null, 2);
+      }
+      if (target === "VIP_CODES") {
+        return JSON.stringify(getVipDatabase(), null, 2);
+      }
+      return "";
+    }
+
+    function loadSelectedCodeBlock() {
+      const target = document.getElementById("selCodeBlockTarget")?.value || "PRINT_CSS";
+      const savedBlocks = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_BLOCKS) || "{}");
+      const editor = document.getElementById("txtCodeBlockEditor");
+      if (editor) {
+        editor.value = savedBlocks[target] || getDefaultCodeBlockValue(target);
+      }
+    }
+
+    function applyCodeBlockChanges() {
+      const target = document.getElementById("selCodeBlockTarget").value;
+      const rawVal = document.getElementById("txtCodeBlockEditor").value;
+      const savedBlocks = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_BLOCKS) || "{}");
+
+      try {
+        if (target === "PRINT_CSS") {
+          const styleEl = document.getElementById("dynamicPrintStyles");
+          if (styleEl) styleEl.textContent = rawVal;
+          savedBlocks.PRINT_CSS = rawVal;
+        } else if (target === "CURRICULUM") {
+          const parsed = JSON.parse(rawVal);
+          STATIC_NEM_CURRICULUM = parsed;
+          savedBlocks.CURRICULUM = JSON.stringify(parsed);
+          updateStaticCurriculum();
+        } else if (target === "CLINIC_30") {
+          const parsed = JSON.parse(rawVal);
+          if (!Array.isArray(parsed)) throw new Error("Debe ser un arreglo JSON [...]");
+          CLINIC_30_CONFLICTS = parsed;
+          savedBlocks.CLINIC_30 = JSON.stringify(parsed);
+          initClinicAndBoard();
+        } else if (target === "VIP_CODES") {
+          const parsed = JSON.parse(rawVal);
+          saveVipDatabase(parsed);
+          savedBlocks.VIP_CODES = JSON.stringify(parsed);
+        }
+
+        localStorage.setItem(STORAGE_KEYS.CUSTOM_BLOCKS, JSON.stringify(savedBlocks));
+        alert("✅ Bloque aplicado en vivo en tu plataforma.");
+      } catch (err) {
+        alert("❌ Error al aplicar el bloque: " + err.message);
+      }
+    }
+
+    function resetCodeBlockDefault() {
+      const target = document.getElementById("selCodeBlockTarget").value;
+      const savedBlocks = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_BLOCKS) || "{}");
+      delete savedBlocks[target];
+      localStorage.setItem(STORAGE_KEYS.CUSTOM_BLOCKS, JSON.stringify(savedBlocks));
+      document.getElementById("txtCodeBlockEditor").value = getDefaultCodeBlockValue(target);
+      if (target === "CURRICULUM") updateStaticCurriculum();
+      if (target === "CLINIC_30") initClinicAndBoard();
+      alert("↺ Bloque restaurado a su valor original.");
     }
 
     function issueSignedVipCode() {
       const pkgStr = document.getElementById("selVipMaxSessions").value;
+      const pdfLimit = Math.min(99, Math.max(1, parseInt(document.getElementById("inpVipPdfLimit").value, 10) || 3));
+      const pdfStr = String(pdfLimit).padStart(2, "0");
       const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
       let nonce = "";
       for (let i = 0; i < 4; i++) nonce += chars.charAt(Math.floor(Math.random() * chars.length));
-
+      const sig = computeCodeSignature(pkgStr, pdfStr, nonce);
+      const code = `PMX-${pkgStr}S-${pdfStr}P-${nonce}-${sig}`;
       const db = getVipDatabase();
-      let code = "";
-
-      if (pkgStr === "ANUAL") {
-        const sig = computeCodeSignature("40", "99", nonce);
-        code = `PASS-500-${nonce}-${sig}`;
-        db[code] = { maxSessions: 40, pdfCredits: 9999 };
-      } else {
-        const pdfLimit = Math.min(99, Math.max(1, parseInt(document.getElementById("inpVipPdfLimit").value, 10) || 3));
-        const pdfStr = String(pdfLimit).padStart(2, "0");
-        const sig = computeCodeSignature(pkgStr, pdfStr, nonce);
-        code = `PMX-${pkgStr}S-${pdfStr}P-${nonce}-${sig}`;
-        db[code] = { maxSessions: parseInt(pkgStr, 10), pdfCredits: pdfLimit };
-      }
-
+      db[code] = { maxSessions: parseInt(pkgStr, 10), pdfCredits: pdfLimit };
       saveVipDatabase(db);
       document.getElementById("newlyGeneratedCodeText").textContent = code;
       document.getElementById("newlyGeneratedCodeBox").classList.remove("hidden");
@@ -1228,33 +1225,11 @@
     }
 
     function redeemClientCode() {
-      const codeInput = document.getElementById("inpClientCode");
-      if (!codeInput) return;
-      const code = codeInput.value.trim().toUpperCase();
-      if (!code) return alert("⚠️ Por favor, ingresa un código de acceso válido.");
-
+      const code = document.getElementById("inpClientCode").value.trim().toUpperCase();
       const exhausted = JSON.parse(localStorage.getItem(STORAGE_KEYS.EXHAUSTED_CODES) || "[]");
-      if (exhausted.includes(code)) return alert("⚠️ Este código ya agotó sus descargas autorizadas.");
-
-      let deviceId = localStorage.getItem("altus_device_fingerprint");
-      if (!deviceId) {
-        deviceId = "dev_" + Math.random().toString(36).substring(2) + Date.now().toString(36);
-        localStorage.setItem("altus_device_fingerprint", deviceId);
-      }
-
-      const boundKey = "altus_bound_device_" + code;
-      const registeredDevice = localStorage.getItem(boundKey);
-
-      if (registeredDevice && registeredDevice !== deviceId) {
-        return alert("🔒 Seguridad Bloqueada: Este código ya se encuentra vinculado y activo en otro dispositivo.");
-      }
-
-      localStorage.setItem(boundKey, deviceId);
-
+      if (exhausted.includes(code)) return alert("⚠️ Este código ya agotó sus 3 impresiones de planeación autorizadas.");
       const db = getVipDatabase();
-      const isPass500 = code.startsWith("PASS-500") || code.includes("ANUAL");
-
-      if (!db[code] && !isPass500) {
+      if (!db[code]) {
         const m = code.match(/^PMX-(08|20|40)S-(\d{2})P-([A-Z0-9]{4})-([A-Z0-9]{4})$/);
         if (!m) return alert("❌ Formato de código inválido.");
         const [, pkgStr, pdfStr, nonceStr, sig] = m;
@@ -1262,59 +1237,13 @@
         db[code] = { maxSessions: parseInt(pkgStr, 10), pdfCredits: parseInt(pdfStr, 10) };
         saveVipDatabase(db);
       }
-
-      if (isPass500) {
-        const mAnual = code.match(/^PASS-500-([A-Z0-9]{4})-([A-Z0-9]{4})$/);
-        if (mAnual) {
-          const [, nonceStr, sig] = mAnual;
-          if (sig !== computeCodeSignature("40", "99", nonceStr)) return alert("❌ Código de Pase Anual no válido.");
-        }
-        localStorage.setItem(STORAGE_KEYS.PURCHASE_UNLOCKED_BITACORAS, "TRUE");
-        db[code] = { maxSessions: 40, pdfCredits: 9999 };
-        saveVipDatabase(db);
-        localStorage.setItem(STORAGE_KEYS.ACTIVE_CODE, code);
-        selectSessionPackage(40);
-        refreshLicenseUI();
-        closeUnlockModal();
-        alert("✅ ¡Pase Anual Ilimitado Activado Correctamente!\n• Vinculado exclusivamente a este dispositivo.\n• Descargas ilimitadas de Planeaciones y Bitácoras habilitadas por todo el ciclo.");
-        return;
-      }
-
-      if (db[code].pdfCredits <= 0) return alert("⚠️ Este código ya no cuenta con descargas de planeación disponibles.");
-
+      if (db[code].pdfCredits <= 0) return alert("⚠️ Sin descargas de planeación disponibles.");
       localStorage.setItem(STORAGE_KEYS.ACTIVE_CODE, code);
       localStorage.setItem(STORAGE_KEYS.PURCHASE_UNLOCKED_BITACORAS, "TRUE");
       selectSessionPackage(db[code].maxSessions);
       refreshLicenseUI();
       closeUnlockModal();
-      alert(`✅ ¡Código activado con éxito!\n• Vinculado a este equipo (Uso de 1 solo dispositivo).\n• Descargas de Planeación disponibles: ${db[code].pdfCredits}\n• Bitácoras SEP: Libres e Ilimitadas.`);
-    }
-
-    function saveMasterBankInfo() {
-      const bank = document.getElementById("masterBankName")?.value.trim() || PRE_EMBEDDED_BANK_NAME;
-      const clabe = document.getElementById("masterClabe")?.value.trim() || PRE_EMBEDDED_BANK_CLABE;
-      const ben = document.getElementById("masterBeneficiary")?.value.trim() || PRE_EMBEDDED_BANK_BEN;
-
-      localStorage.setItem("altus_bank_name", bank);
-      localStorage.setItem("altus_bank_clabe", clabe);
-      localStorage.setItem("altus_bank_beneficiary", ben);
-
-      updateBankInfoUI();
-      alert("✅ ¡Datos bancarios actualizados con éxito!");
-    }
-
-    function updateBankInfoUI() {
-      const bank = localStorage.getItem("altus_bank_name") || PRE_EMBEDDED_BANK_NAME;
-      const clabe = localStorage.getItem("altus_bank_clabe") || PRE_EMBEDDED_BANK_CLABE;
-      const ben = localStorage.getItem("altus_bank_beneficiary") || PRE_EMBEDDED_BANK_BEN;
-
-      if (document.getElementById("lblBankName")) document.getElementById("lblBankName").innerText = bank;
-      if (document.getElementById("lblClabe")) document.getElementById("lblClabe").innerText = clabe;
-      if (document.getElementById("lblBeneficiary")) document.getElementById("lblBeneficiary").innerText = ben;
-
-      if (document.getElementById("masterBankName")) document.getElementById("masterBankName").value = bank;
-      if (document.getElementById("masterClabe")) document.getElementById("masterClabe").value = clabe;
-      if (document.getElementById("masterBeneficiary")) document.getElementById("masterBeneficiary").value = ben;
+      alert(`✅ Código activado con éxito:\n• Tienes ${db[code].pdfCredits} descargas disponibles para tu Planeación.\n• Tus 2 Bitácoras Oficiales SEP han quedado liberadas de manera ILIMITADA.`);
     }
 
     function hasActivePlanCredits() {
@@ -1383,6 +1312,7 @@
         return alert(`⚠️ Tu código cubre paquetes de hasta ${db[code].maxSessions} sesiones.`);
       }
       deductOnePlanningCredit();
+      alert("💡 Sugerencia para PDF sin cortes: en la ventana de impresión de Chrome selecciona Tamaño 'Carta', Márgenes 'Mínimos' y Escala 'Predeterminada' o '90%'.");
       setTimeout(() => window.print(), 250);
     }
 
@@ -1398,121 +1328,45 @@
         return alert(`⚠️ Tu código cubre paquetes de hasta ${db[code].maxSessions} sesiones.`);
       }
       deductOnePlanningCredit();
-
-      const sheets = document.querySelectorAll("#planOutputContainer .print-sheet");
-      let cleanHtml = "";
-      sheets.forEach(sh => cleanHtml += sh.outerHTML);
-
-      exportHtmlToWordDoc(cleanHtml, `Planeacion_Educacion_Fisica_${selectedPackageSessions}_Sesiones.doc`);
+      const content = document.getElementById("planOutputContainer").innerHTML;
+      exportHtmlToWordDoc(content, `Planeacion_Educacion_Fisica_${selectedPackageSessions}_Sesiones.doc`);
     }
 
-    function printBitacorasUnlimited() {
+    function printBitacorasUnlimitedAfterPurchase() {
       if (!hasUnlimitedBitacorasAccess()) {
         openUnlockModal();
-        return alert("🔒 Acceso Restringido: Ingresa y activa tu código en este dispositivo para liberar la impresión ilimitada de las Bitácoras Oficiales SEP.");
+        return alert("🔒 Las Bitácoras Oficiales SEP se liberan de manera ilimitada una vez activado tu código de compra.");
       }
-      if (typeof renderBitacorasSEP === "function") {
-        renderBitacorasSEP();
-      }
-      const out = document.getElementById("bitacorasOutput");
-      if (!out || !out.innerHTML.trim()) {
-        return alert("⚠️ Presiona primero el botón '1. Estructurar Redacción Oficial SEP' para generar los formatos.");
-      }
-      Array.from(out.children).forEach(el => el.classList.add("print-sheet"));
-      out.classList.remove("hidden");
-
-      setTimeout(() => {
-        window.print();
-      }, 200);
+      window.print();
     }
 
     function downloadBitacorasWordUnlimited() {
       if (!hasUnlimitedBitacorasAccess()) {
         openUnlockModal();
-        return alert("🔒 Acceso Restringido: Ingresa y activa tu código en este dispositivo para descargar las Bitácoras Oficiales SEP en Word.");
+        return alert("🔒 Las Bitácoras Oficiales SEP se liberan de manera ilimitada una vez activado tu código de compra.");
       }
-      if (typeof renderBitacorasSEP === "function") {
-        renderBitacorasSEP();
-      }
-      const out = document.getElementById("bitacorasOutput");
-      if (!out || !out.innerHTML.trim()) {
-        return alert("⚠️ Presiona primero el botón '1. Estructurar Redacción Oficial SEP'.");
-      }
-      Array.from(out.children).forEach(el => el.classList.add("print-sheet"));
-
-      exportHtmlToWordDoc(out.innerHTML, "Bitacoras_Oficiales_SEP_Educacion_Fisica.doc");
+      const content = document.getElementById("bitacorasOutput").innerHTML;
+      exportHtmlToWordDoc(content, "Bitacoras_Oficiales_SEP_Educacion_Fisica.doc");
     }
 
     function exportHtmlToWordDoc(innerHtml, filename) {
-      let clean = innerHtml
-        .replace(/<article[^>]*class="[^"]*print-sheet[^"]*"[^>]*>/gi, '<div class="word-page">')
-        .replace(/<\/article>/gi, '</div>')
-        .replace(/class="[^"]*"/gi, '');
-
-      const wordDoc = `<!DOCTYPE html>
-<html xmlns:o="urn:schemas-microsoft-com:office:office"
-      xmlns:w="urn:schemas-microsoft-com:office:word"
-      xmlns="http://www.w3.org/TR/REC-html40">
-<head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <title>${filename}</title>
-  <!--[if gte mso 9]>
-  <xml>
-    <w:WordDocument>
-      <w:View>Print</w:View>
-      <w:Zoom>100</w:Zoom>
-      <w:DoNotOptimizeForBrowser/>
-    </w:WordDocument>
-  </xml>
-  <![endif]-->
-  <style>
-    @page WordSection1 {
-      size: 27.94cm 21.59cm;
-      mso-page-orientation: landscape;
-      margin: 1.0cm 1.2cm;
-    }
-    div.WordSection1 { page: WordSection1; }
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 11pt;
-      color: #000000;
-      line-height: 1.38;
-    }
-    .word-page {
-      border: 1.5pt solid #0f172a;
-      padding: 12pt;
-      margin-bottom: 14pt;
-      page-break-after: always;
-    }
-    h1, h2, h3 {
-      font-size: 13pt;
-      color: #0f172a;
-      margin: 4pt 0;
-    }
-    p, div {
-      margin: 3pt 0;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 6pt;
-    }
-    th, td {
-      border: 1pt solid #334155;
-      padding: 4pt 6pt;
-      font-size: 9.5pt;
-      text-align: left;
-    }
-  </style>
-</head>
-<body>
-  <div class="WordSection1">
-    ${clean}
-  </div>
-</body>
-</html>`;
-
-      const blob = new Blob([wordDoc], { type: "application/msword" });
+      const wordDoc = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head>
+          <meta charset="utf-8">
+          <style>
+            @page { size: 21.59cm 27.94cm; margin: 1.2cm 1.4cm; }
+            body { font-family: Arial, sans-serif; font-size: 9.5pt; color: #000; line-height: 1.25; }
+            .print-sheet { page-break-after: always; border: 1px solid #333; padding: 10px; margin-bottom: 12px; }
+            table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+            th, td { border: 1px solid #444; padding: 3px 5px; font-size: 8pt; }
+            h1, h2, h3 { margin: 4px 0; }
+          </style>
+        </head>
+        <body>${innerHtml}</body>
+        </html>
+      `;
+      const blob = new Blob(['\ufeff', wordDoc], { type: 'application/msword' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -1520,11 +1374,11 @@
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      URL.revokeObjectURL(url);
     }
 
     // =========================================================================
-    // 6. GENERACIÓN DE LA PLANEACIÓN EN VISTA PREVIA E IMPRESIÓN
+    // 6. GENERACIÓN DE LA PLANEACIÓN EN VISTA PREVIA
     // =========================================================================
     async function generateSessionsWithAI() {
       const btn = document.getElementById("btnGenerateAI");
@@ -1584,9 +1438,9 @@ Devuelve EXCLUSIVAMENTE un objeto JSON con esta estructura:
     {
       "numero": 1,
       "titulo_tactico": "Título técnico progresivo",
-      "inicial": "Nombre inédito del juego + organización espacial, reglas y activación perceptivo-motriz (50 a 65 palabras)",
-      "medular": "Nombre inédito de la situación sociomotriz + desglose completo de Lógica Interna (espacio, tiempo, móvil, roles, subroles y variante táctica) (85 a 110 palabras)",
-      "cierre": "Nombre inédito de vuelta a la calma + pregunta mayéutica (35 a 50 palabras)",
+      "inicial": "Nombre inédito del juego + organización espacial, reglas y activación perceptivo-motriz (45 a 60 palabras)",
+      "medular": "Nombre inédito de la situación sociomotriz + desglose completo de Lógica Interna (espacio, tiempo, móvil, roles, subroles y variante táctica) (75 a 95 palabras)",
+      "cierre": "Nombre inédito de vuelta a la calma + pregunta mayéutica (30 a 45 palabras)",
       "adecuacion_bap": "Ajuste razonable DUA específico",
       "indicador_evaluacion": "Indicador observable vinculado al PDA"
     }
@@ -1609,17 +1463,17 @@ Devuelve EXCLUSIVAMENTE un objeto JSON con esta estructura:
 
     function renderThreeSignaturesBlock(meta) {
       return `
-        <div class="pt-3 mt-2 border-t-2 border-slate-800 grid grid-cols-3 gap-6 text-center sheet-text-sm leading-tight shrink-0">
+        <div class="pt-3 mt-2 border-t border-slate-400 grid grid-cols-3 gap-4 text-center text-[9px] leading-tight">
           <div>
-            <div class="border-b border-slate-700 w-11/12 mx-auto mb-1 h-5"></div>
+            <div class="border-b border-slate-600 w-11/12 mx-auto mb-1 h-4"></div>
             <strong>${meta.docente}</strong><br>Docente de Educación Física
           </div>
           <div>
-            <div class="border-b border-slate-700 w-11/12 mx-auto mb-1 h-5"></div>
+            <div class="border-b border-slate-600 w-11/12 mx-auto mb-1 h-4"></div>
             <strong>${meta.director}</strong><br>Dirección del Plantel
           </div>
           <div>
-            <div class="border-b border-slate-700 w-11/12 mx-auto mb-1 h-5"></div>
+            <div class="border-b border-slate-600 w-11/12 mx-auto mb-1 h-4"></div>
             <strong>${meta.supervisor}</strong><br>Supervisión de Educación Física
           </div>
         </div>
@@ -1637,217 +1491,185 @@ Devuelve EXCLUSIVAMENTE un objeto JSON con esta estructura:
       for (let i = 1; i <= 15; i++) {
         const j = i + 15;
         rows30Html += `
-          <tr class="border-b border-slate-400">
-            <td class="border border-slate-400 text-center font-bold">${i}</td>
-            <td class="border border-slate-400"></td>
-            <td class="border border-slate-400 text-center text-slate-500">4 | 3 | 2 | 1</td>
-            <td class="border border-slate-400 text-center text-slate-500">4 | 3 | 2 | 1</td>
-            <td class="border-r-2 border-slate-900 border-y border-slate-400 text-center text-slate-500">4 | 3 | 2 | 1</td>
-            <td class="border border-slate-400 text-center font-bold">${j}</td>
-            <td class="border border-slate-400"></td>
-            <td class="border border-slate-400 text-center text-slate-500">4 | 3 | 2 | 1</td>
-            <td class="border border-slate-400 text-center text-slate-500">4 | 3 | 2 | 1</td>
-            <td class="border border-slate-400 text-center text-slate-500">4 | 3 | 2 | 1</td>
+          <tr class="border-b border-slate-300">
+            <td class="border-r border-slate-300 text-center font-bold">${i}</td>
+            <td class="border-r border-slate-300"></td>
+            <td class="border-r border-slate-300 text-center text-[6.8pt] text-slate-600">4 | 3 | 2 | 1</td>
+            <td class="border-r border-slate-300 text-center text-[6.8pt] text-slate-600">4 | 3 | 2 | 1</td>
+            <td class="border-r-2 border-slate-800 text-center text-[6.8pt] text-slate-600">4 | 3 | 2 | 1</td>
+            <td class="border-r border-slate-300 text-center font-bold">${j}</td>
+            <td class="border-r border-slate-300"></td>
+            <td class="border-r border-slate-300 text-center text-[6.8pt] text-slate-600">4 | 3 | 2 | 1</td>
+            <td class="border-r border-slate-300 text-center text-[6.8pt] text-slate-600">4 | 3 | 2 | 1</td>
+            <td class="text-center text-[6.8pt] text-slate-600">4 | 3 | 2 | 1</td>
           </tr>
         `;
       }
 
       let html = `
-        <article class="print-sheet">
-          <div class="sheet-body">
-            <div class="border-b-2 border-slate-900 pb-2 text-center shrink-0">
-              <div class="sheet-title-sub uppercase tracking-widest text-slate-600">SECRETARÍA DE EDUCACIÓN PÚBLICA • NUEVA ESCUELA MEXICANA • CICLO ESCOLAR 2026-2027</div>
-              <h1 class="font-display sheet-title-main text-slate-900 mt-1">PLANEACIÓN DIDÁCTICA Y PRAXIOLÓGICA EN EDUCACIÓN FÍSICA</h1>
-              <div class="sheet-title-sub text-emerald-800 mt-0.5">CAMPO FORMATIVO: DE LO HUMANO Y LO COMUNITARIO</div>
+        <article class="print-sheet space-y-2.5">
+          <div class="space-y-2">
+            <div class="border-b-2 border-slate-900 pb-2 text-center">
+              <div class="text-[9px] font-extrabold uppercase tracking-widest text-slate-600">SECRETARÍA DE EDUCACIÓN PÚBLICA • NUEVA ESCUELA MEXICANA • CICLO ESCOLAR 2026-2027</div>
+              <h1 class="font-display font-black text-base md:text-lg text-slate-900">PLANEACIÓN DIDÁCTICA Y PRAXIOLÓGICA EN EDUCACIÓN FÍSICA</h1>
+              <div class="text-[10px] font-bold text-emerald-800">CAMPO FORMATIVO: DE LO HUMANO Y LO COMUNITARIO</div>
             </div>
 
-            <div class="sheet-box-grow bg-slate-50 p-4 rounded-xl border-2 border-slate-300 sheet-text-lg">
-              <div class="font-display font-black uppercase text-slate-900 border-b border-slate-300 pb-1 mb-2">1. Datos de Identificación Institucional</div>
-              <div class="grid grid-cols-3 gap-4">
-                <div><strong>Escuela / Plantel:</strong><br>${meta.escuela}</div>
-                <div><strong>CCT y Zona Escolar:</strong><br>${meta.cct}</div>
-                <div><strong>Docente de E.F.:</strong><br>${meta.docente}</div>
-                <div><strong>Fase, Grado y Grupo:</strong><br>${meta.fase} (${meta.grupo})</div>
-                <div><strong>Periodo de Aplicación SEP:</strong><br>Del ${dates[0] || ""} al ${dates[dates.length - 1] || ""}</div>
-                <div><strong>Total de Sesiones:</strong><br>${sessions.length} sesiones hábiles</div>
-              </div>
+            <div class="grid grid-cols-3 gap-2 text-[10px] bg-slate-50 p-2.5 rounded-xl border border-slate-300">
+              <div><strong>Escuela / Plantel:</strong> ${meta.escuela}</div>
+              <div><strong>CCT y Zona:</strong> ${meta.cct}</div>
+              <div><strong>Docente:</strong> ${meta.docente}</div>
+              <div><strong>Fase y Grupo:</strong> ${meta.fase} (${meta.grupo})</div>
+              <div><strong>Periodo SEP:</strong> ${dates[0] || ""} al ${dates[dates.length - 1] || ""}</div>
+              <div><strong>Sesiones:</strong> ${sessions.length} sesiones efectivas</div>
             </div>
 
-            <div class="sheet-box-grow grid grid-cols-2 gap-4 sheet-text-lg">
-              <div class="p-4 rounded-xl bg-violet-50 border-2 border-violet-300 flex flex-col justify-between">
-                <div class="font-display font-black text-violet-950 uppercase border-b border-violet-300 pb-1">2. Programa Sintético NEM</div>
-                <div><strong>Estructura Didáctica:</strong> ${meta.modalidad} (${meta.entorno})</div>
-                <div><strong>Contenido Nacional:</strong> ${meta.contenido}</div>
-                <div><strong>PDA Oficial Vinculado:</strong> <em>${meta.pda}</em></div>
+            <div class="grid grid-cols-2 gap-2.5 text-[10px]">
+              <div class="p-2.5 rounded-xl bg-violet-50 border border-violet-300 space-y-1">
+                <div class="font-display font-extrabold text-violet-950 uppercase text-[10px]">Elementos Curriculares NEM</div>
+                <div><strong>Estructura:</strong> ${meta.modalidad} (${meta.entorno})</div>
+                <div><strong>Contenido:</strong> ${meta.contenido}</div>
+                <div><strong>PDA Vinculado:</strong> <em>${meta.pda}</em></div>
                 <div><strong>Ejes Articuladores:</strong> ${meta.eje}</div>
               </div>
-              <div class="p-4 rounded-xl bg-sky-50 border-2 border-sky-300 flex flex-col justify-between">
-                <div class="font-display font-black text-sky-950 uppercase border-b border-sky-300 pb-1">3. Ingeniería Didáctica y Praxiológica</div>
+              <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-300 space-y-1">
+                <div class="font-display font-extrabold text-sky-950 uppercase text-[10px]">Fundamentación Metodológica y Praxiológica</div>
                 <div><strong>Modelos Pedagógicos:</strong> ${meta.modeloBase} ${meta.modeloSec}</div>
-                <div><strong>Dominio de Acción Motriz [CAI]:</strong> ${meta.dominioCAI}</div>
-                <div><strong>Enfoque Táctico / Lógica Interna:</strong> ${meta.conflicto}</div>
-                <div><strong>Instrumento Formativo:</strong> ${meta.instrumento}</div>
+                <div><strong>Dominio [CAI]:</strong> ${meta.dominioCAI}</div>
+                <div><strong>Lógica Interna:</strong> ${meta.conflicto}</div>
+                <div><strong>Evaluación Formativa:</strong> ${meta.instrumento}</div>
               </div>
             </div>
-          </div>
-          ${renderThreeSignaturesBlock(meta)}
-        </article>
 
-        <article class="print-sheet">
-          <div class="sheet-body">
-            <div class="border-b-2 border-slate-900 pb-1.5 flex justify-between items-center shrink-0">
-              <div>
-                <div class="sheet-text-sm font-extrabold uppercase text-slate-600">EXPEDIENTE TÉCNICO NEM 2026-2027 • ${meta.escuela} (${meta.cct})</div>
-                <h2 class="font-display sheet-title-main text-slate-900 uppercase">CONTEXTUALIZACIÓN SOCIOEDUCATIVA Y CRONOGRAMA OFICIAL DE SESIONES</h2>
-              </div>
-              <span class="sheet-text-sm font-extrabold bg-emerald-100 text-emerald-950 px-3 py-1 rounded border border-emerald-500">${meta.grupo}</span>
-            </div>
-
-            <div class="sheet-box-grow p-4 rounded-xl bg-amber-50 border-l-4 border-amber-600 border border-amber-300 sheet-text-lg space-y-2">
-              <div class="font-display font-black text-amber-950 uppercase border-b border-amber-200 pb-1">1. Diagnóstico Socioeducativo, Praxiológico y Lectura de la Realidad</div>
+            <div class="p-2.5 rounded-xl bg-amber-50/90 border-l-4 border-amber-600 text-[10px] leading-snug space-y-1">
+              <strong class="text-amber-950 uppercase block">Contextualización y Diagnóstico Socioeducativo del Grupo:</strong>
               <p class="text-slate-900 text-justify">${diagFormal}</p>
-              <div class="pt-1 border-t border-amber-200"><strong>Instalaciones, Espacios y Materiales Disponibles:</strong> ${meta.problematica}</div>
+              <div class="text-[9.5px] text-slate-700"><strong>Recursos e Instalaciones:</strong> ${meta.problematica}</div>
             </div>
 
-            <div class="sheet-box-grow p-3.5 rounded-xl bg-slate-50 border-2 border-slate-300 sheet-text-sm flex flex-col justify-between">
-              <div class="font-display font-black uppercase text-slate-900 border-b border-slate-300 pb-1 mb-1">2. Cronograma Oficial de Sesiones (Calendario Escolar SEP 2026-2027)</div>
-              <div class="grid ${sessions.length > 20 ? 'grid-cols-4' : 'grid-cols-2'} gap-1.5">
-                ${sessions.map((s, idx) => `
-                  <div class="p-1.5 rounded bg-white border border-slate-300 truncate">
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-300 text-[9.5px] space-y-1">
+              <strong class="uppercase text-slate-900 block">Cronograma Oficial de Sesiones (Calendario SEP 2026-2027):</strong>
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-1 text-[8.8px]">
+                ${sessions.slice(0, 20).map((s, idx) => `
+                  <div class="p-1 rounded bg-white border border-slate-200">
                     <strong>S${idx + 1} (${dates[idx] || ""}):</strong> ${s.titulo_tactico}
                   </div>
                 `).join("")}
               </div>
             </div>
           </div>
+
           ${renderThreeSignaturesBlock(meta)}
         </article>
       `;
 
       html += sessions.map((s, i) => `
-        <article class="print-sheet">
-          <div class="sheet-body">
-            <div class="border-b-2 border-slate-900 pb-1.5 flex justify-between items-center shrink-0">
+        <article class="print-sheet space-y-2">
+          <div class="space-y-1.5">
+            <div class="border-b-2 border-slate-900 pb-1.5 flex justify-between items-center gap-2">
               <div>
-                <div class="sheet-text-sm font-extrabold uppercase text-slate-600">EXPEDIENTE DIDÁCTICO NEM 2026-2027 • ${meta.escuela} (${meta.cct})</div>
-                <h2 class="font-display sheet-title-main text-slate-900">SESIÓN ${s.numero || i + 1} DE ${sessions.length}: ${s.titulo_tactico}</h2>
+                <div class="text-[9px] font-extrabold uppercase text-slate-500">EXPEDIENTE DIDÁCTICO NEM 2026-2027 • ${meta.escuela} (${meta.cct})</div>
+                <h2 class="font-display font-black text-sm md:text-base text-slate-900">SESIÓN ${s.numero || i + 1} DE ${sessions.length}: ${s.titulo_tactico}</h2>
               </div>
-              <span class="sheet-text-md font-extrabold bg-slate-100 px-3 py-1 rounded border-2 border-slate-400">FECHA: ${dates[i] || ""}</span>
+              <span class="text-[10px] font-extrabold bg-slate-100 px-2 py-1 rounded border border-slate-400 shrink-0">FECHA: ${dates[i] || ""}</span>
             </div>
 
-            <div class="grid grid-cols-3 gap-2 sheet-text-sm bg-slate-50 p-2.5 rounded-xl border border-slate-300 shrink-0">
+            <div class="grid grid-cols-3 gap-1.5 text-[9.5px] bg-slate-50 p-2 rounded-xl border border-slate-300">
               <div><strong>Docente:</strong> ${meta.docente}</div>
               <div><strong>Grado y Grupo:</strong> ${meta.grupo}</div>
               <div><strong>Metodología:</strong> ${meta.modalidad} • ${meta.modeloBase}</div>
               <div><strong>Dominio [CAI]:</strong> ${meta.dominioCAI}</div>
               <div><strong>Eje Articulador:</strong> ${meta.eje}</div>
               <div><strong>Lógica Interna:</strong> ${meta.conflicto}</div>
-              <div class="col-span-3 border-t border-slate-200 pt-1"><strong>PDA Oficial:</strong> <em>${meta.pda}</em></div>
+              <div class="col-span-3"><strong>PDA Oficial:</strong> <em>${meta.pda}</em></div>
             </div>
 
-            <div class="sheet-box-grow flex flex-col justify-between gap-2.5 sheet-text-md">
-              <div class="sheet-box-grow p-3 rounded-xl bg-sky-50 border-l-4 border-sky-700 border border-sky-200">
+            <div class="space-y-1.5 text-[10px] leading-snug">
+              <div class="p-2.5 rounded-xl bg-sky-50 border-l-4 border-sky-700">
                 <strong class="text-sky-950 uppercase block mb-0.5">1. Fase Inicial • Activación Morfofuncional y Perceptiva (10 min):</strong>
                 <p class="text-justify">${s.inicial}</p>
               </div>
-              <div class="sheet-box-grow p-3 rounded-xl bg-emerald-50 border-l-4 border-emerald-700 border border-emerald-200">
+              <div class="p-2.5 rounded-xl bg-emerald-50 border-l-4 border-emerald-700">
                 <strong class="text-emerald-950 uppercase block mb-0.5">2. Fase Medular • Praxis Sociomotriz, Lógica Interna y Variantes (30 min):</strong>
                 <p class="text-justify">${s.medular}</p>
               </div>
-              <div class="sheet-box-grow p-3 rounded-xl bg-violet-50 border-l-4 border-violet-700 border border-violet-200">
+              <div class="p-2.5 rounded-xl bg-violet-50 border-l-4 border-violet-700">
                 <strong class="text-violet-950 uppercase block mb-0.5">3. Fase Cierre • Vuelta a la Calma, Mayéutica y Consenso (10 min):</strong>
                 <p class="text-justify">${s.cierre}</p>
               </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-3 sheet-text-sm bg-amber-50 p-2.5 rounded-xl border border-amber-400 shrink-0">
+            <div class="grid grid-cols-2 gap-2 text-[9.5px] bg-amber-50 p-2 rounded-xl border border-amber-300">
               <div><strong>Ajuste Razonable (DUA / BAP):</strong> ${s.adecuacion_bap}</div>
               <div><strong>Indicador de Evaluación (${meta.instrumento}):</strong> ${s.indicador_evaluacion}</div>
             </div>
           </div>
+
           ${renderThreeSignaturesBlock(meta)}
         </article>
       `).join("");
 
       html += `
-        <article class="print-sheet">
-          <div class="sheet-body">
-            <div class="border-b-2 border-slate-900 pb-2 flex justify-between items-center shrink-0">
+        <article class="print-sheet space-y-2">
+          <div class="space-y-1.5">
+            <div class="border-b-2 border-slate-900 pb-1 flex justify-between items-center gap-2">
               <div>
-                <div class="sheet-text-sm font-extrabold uppercase text-slate-600">INSTRUMENTO DE EVALUACIÓN FORMATIVA NEM 2026-2027 • ${meta.escuela} (${meta.cct})</div>
-                <h2 class="font-display sheet-title-main text-slate-900 uppercase">MATRIZ Y RÚBRICA DE VALORACIÓN DE CONDUCTAS MOTRICES (${meta.instrumento})</h2>
+                <h2 class="font-display font-black text-sm text-slate-900 uppercase">INSTRUMENTO DE EVALUACIÓN FORMATIVA Y REGISTRO DE DESEMPEÑO</h2>
+                <div class="text-[9px] text-slate-600"><strong>Plantel:</strong> ${meta.escuela} (${meta.cct}) | <strong>Grupo:</strong> ${meta.grupo} | <strong>PDA:</strong> ${meta.pda}</div>
               </div>
-              <span class="sheet-text-sm font-extrabold bg-emerald-100 text-emerald-950 px-3 py-1 rounded border border-emerald-500">${meta.grupo}</span>
+              <span class="text-[9px] font-extrabold bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded border border-emerald-400 shrink-0">EVALUACIÓN FORMATIVA</span>
             </div>
 
-            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-300 sheet-text-sm shrink-0">
-              <strong>PDA Evaluado:</strong> <em>${meta.pda}</em> &nbsp;|&nbsp; <strong>Dominio [CAI]:</strong> ${meta.dominioCAI} &nbsp;|&nbsp; <strong>Ejes:</strong> ${meta.eje}
-            </div>
+            <table class="w-full border-collapse border border-slate-400 text-[8.2px] leading-tight">
+              <thead>
+                <tr class="bg-slate-900 text-white">
+                  <th class="border border-slate-400 p-1 text-left w-1/5">Criterio / Dimensión</th>
+                  <th class="border border-slate-400 p-1 text-left w-1/5">Nivel 4: Destacado</th>
+                  <th class="border border-slate-400 p-1 text-left w-1/5">Nivel 3: Satisfactorio</th>
+                  <th class="border border-slate-400 p-1 text-left w-1/5">Nivel 2: En Proceso</th>
+                  <th class="border border-slate-400 p-1 text-left w-1/5">Nivel 1: Requiere Apoyo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="border border-slate-400 p-1 font-bold bg-slate-50">C1. ${r.criterio_1.indicador}</td>
+                  <td class="border border-slate-400 p-1">${r.criterio_1.destacado}</td>
+                  <td class="border border-slate-400 p-1">${r.criterio_1.satisfactorio}</td>
+                  <td class="border border-slate-400 p-1">${r.criterio_1.en_proceso}</td>
+                  <td class="border border-slate-400 p-1">${r.criterio_1.requiere_apoyo}</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-400 p-1 font-bold bg-slate-50">C2. ${r.criterio_2.indicador}</td>
+                  <td class="border border-slate-400 p-1">${r.criterio_2.destacado}</td>
+                  <td class="border border-slate-400 p-1">${r.criterio_2.satisfactorio}</td>
+                  <td class="border border-slate-400 p-1">${r.criterio_2.en_proceso}</td>
+                  <td class="border border-slate-400 p-1">${r.criterio_2.requiere_apoyo}</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-400 p-1 font-bold bg-slate-50">C3. ${r.criterio_3.indicador}</td>
+                  <td class="border border-slate-400 p-1">${r.criterio_3.destacado}</td>
+                  <td class="border border-slate-400 p-1">${r.criterio_3.satisfactorio}</td>
+                  <td class="border border-slate-400 p-1">${r.criterio_3.en_proceso}</td>
+                  <td class="border border-slate-400 p-1">${r.criterio_3.requiere_apoyo}</td>
+                </tr>
+              </tbody>
+            </table>
 
-            <div class="sheet-box-grow flex flex-col">
-              <table class="rubric-full-table border-2 border-slate-800">
-                <thead>
-                  <tr class="bg-slate-900 text-white">
-                    <th class="border border-slate-500 text-left w-1/5">Criterio / Dimensión Pedagógica</th>
-                    <th class="border border-slate-500 text-left w-1/5">Nivel 4: Destacado (Autónomo)</th>
-                    <th class="border border-slate-500 text-left w-1/5">Nivel 3: Satisfactorio (Resuelve)</th>
-                    <th class="border border-slate-500 text-left w-1/5">Nivel 2: En Proceso (Con Apoyo)</th>
-                    <th class="border border-slate-500 text-left w-1/5">Nivel 1: Requiere Apoyo</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="border border-slate-400 font-bold bg-sky-50">C1. ${r.criterio_1.indicador}</td>
-                    <td class="border border-slate-400">${r.criterio_1.destacado}</td>
-                    <td class="border border-slate-400">${r.criterio_1.satisfactorio}</td>
-                    <td class="border border-slate-400">${r.criterio_1.en_proceso}</td>
-                    <td class="border border-slate-400">${r.criterio_1.requiere_apoyo}</td>
-                  </tr>
-                  <tr>
-                    <td class="border border-slate-400 font-bold bg-emerald-50">C2. ${r.criterio_2.indicador}</td>
-                    <td class="border border-slate-400">${r.criterio_2.destacado}</td>
-                    <td class="border border-slate-400">${r.criterio_2.satisfactorio}</td>
-                    <td class="border border-slate-400">${r.criterio_2.en_proceso}</td>
-                    <td class="border border-slate-400">${r.criterio_2.requiere_apoyo}</td>
-                  </tr>
-                  <tr>
-                    <td class="border border-slate-400 font-bold bg-violet-50">C3. ${r.criterio_3.indicador}</td>
-                    <td class="border border-slate-400">${r.criterio_3.destacado}</td>
-                    <td class="border border-slate-400">${r.criterio_3.satisfactorio}</td>
-                    <td class="border border-slate-400">${r.criterio_3.en_proceso}</td>
-                    <td class="border border-slate-400">${r.criterio_3.requiere_apoyo}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-          ${renderThreeSignaturesBlock(meta)}
-        </article>
-
-        <article class="print-sheet">
-          <div class="sheet-body">
-            <div class="border-b-2 border-slate-900 pb-1.5 flex justify-between items-center shrink-0">
-              <div>
-                <div class="sheet-text-sm font-extrabold uppercase text-slate-600">REGISTRO DE EVALUACIÓN FORMATIVA • ${meta.escuela} (${meta.cct})</div>
-                <h2 class="font-display sheet-title-main text-slate-900 uppercase">LISTA NOMINAL DE DESEMPEÑO MOTRIZ Y SOCIOMOTRIZ DEL ALUMNADO (30 ESTUDIANTES)</h2>
-              </div>
-              <span class="sheet-text-sm font-extrabold bg-amber-100 text-amber-950 px-3 py-1 rounded border border-amber-500">Escala: 4=Destacado | 3=Satisfactorio | 2=En Proceso | 1=Apoyo</span>
-            </div>
-
-            <div class="sheet-box-grow flex flex-col">
-              <table class="eval-full-table border-2 border-slate-800">
+            <div class="pt-1">
+              <div class="text-[8.8px] font-extrabold uppercase text-slate-800 mb-0.5">Registro Nominal de Desempeño del Alumnado (Marque Nivel 4, 3, 2 o 1):</div>
+              <table class="eval-table w-full border-collapse border border-slate-400 text-[7.8px]">
                 <thead>
                   <tr class="bg-slate-200 text-slate-900">
-                    <th class="border border-slate-500 w-8 text-center">N°</th>
-                    <th class="border border-slate-500 text-left">Nombre del Estudiante (1 al 15)</th>
-                    <th class="border border-slate-500 w-16 text-center">C1</th>
-                    <th class="border border-slate-500 w-16 text-center">C2</th>
-                    <th class="border-r-2 border-slate-900 border-y border-slate-500 w-16 text-center">C3</th>
-                    <th class="border border-slate-500 w-8 text-center">N°</th>
-                    <th class="border border-slate-500 text-left">Nombre del Estudiante (16 al 30)</th>
-                    <th class="border border-slate-500 w-16 text-center">C1</th>
-                    <th class="border border-slate-500 w-16 text-center">C2</th>
-                    <th class="border border-slate-500 w-16 text-center">C3</th>
+                    <th class="border border-slate-400 w-6">N°</th>
+                    <th class="border border-slate-400 text-left">Nombre del Alumno(a)</th>
+                    <th class="border border-slate-400 w-14">C1</th>
+                    <th class="border border-slate-400 w-14">C2</th>
+                    <th class="border-r-2 border-slate-800 w-14">C3</th>
+                    <th class="border border-slate-400 w-6">N°</th>
+                    <th class="border border-slate-400 text-left">Nombre del Alumno(a)</th>
+                    <th class="border border-slate-400 w-14">C1</th>
+                    <th class="border border-slate-400 w-14">C2</th>
+                    <th class="border border-slate-400 w-14">C3</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1856,6 +1678,7 @@ Devuelve EXCLUSIVAMENTE un objeto JSON con esta estructura:
               </table>
             </div>
           </div>
+
           ${renderThreeSignaturesBlock(meta)}
         </article>
       `;
@@ -1956,15 +1779,16 @@ Devuelve EXCLUSIVAMENTE un JSON con esta estructura:
       if (!container) return;
 
       container.innerHTML = `
-        <article class="print-sheet">
-          <div class="sheet-body">
-            <div class="text-center border-b-2 border-slate-900 pb-1 shrink-0">
-              <div class="font-extrabold sheet-text-sm uppercase">AUTORIDAD EDUCATIVA FEDERAL EN LA CIUDAD DE MÉXICO • DGOSE</div>
-              <div class="font-bold sheet-text-sm uppercase text-emerald-800">CAMPO FORMATIVO: DE LO HUMANO Y LO COMUNITARIO • EDUCACIÓN FÍSICA</div>
-              <h3 class="font-display sheet-title-main text-slate-900 pt-0.5">Formato 1: Bitácora Docente de Observación de la Comunidad Escolar, Espacios y Cobertura</h3>
+        <article class="print-sheet space-y-2 text-xs">
+          <div class="space-y-1.5">
+            <div class="text-center border-b-2 border-slate-900 pb-1">
+              <div class="font-extrabold text-[10px] uppercase">AUTORIDAD EDUCATIVA FEDERAL EN LA CIUDAD DE MÉXICO</div>
+              <div class="font-bold text-[9px] uppercase text-slate-700">DIRECCIÓN GENERAL DE OPERACIÓN DE SERVICIOS EDUCATIVOS</div>
+              <div class="font-bold text-[9px] uppercase text-emerald-800">CAMPO FORMATIVO: DE LO HUMANO Y LO COMUNITARIO • EDUCACIÓN FÍSICA</div>
+              <h3 class="font-display font-black text-xs text-slate-900 pt-0.5">Formato 1: Bitácora Docente de Observación de la Comunidad Escolar, Espacios y Cobertura</h3>
             </div>
 
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-300 grid grid-cols-2 gap-1.5 sheet-text-sm shrink-0">
+            <div class="p-2 rounded-xl bg-slate-50 border border-slate-300 grid grid-cols-2 gap-1 text-[10px]">
               <div><strong>• Escuela / Plantel:</strong> ${esc}</div>
               <div><strong>• CCT y Zona Escolar:</strong> ${cct}</div>
               <div><strong>• Grado, Grupo y Turno:</strong> ${grupo}</div>
@@ -1972,50 +1796,59 @@ Devuelve EXCLUSIVAMENTE un JSON con esta estructura:
               <div class="col-span-2"><strong>• Docente / Figura Educativa que reporta:</strong> ${doc}</div>
             </div>
 
-            <div class="sheet-box-grow flex flex-col justify-between gap-2 sheet-text-md">
-              <div class="p-3 rounded-xl border border-slate-300 bg-white space-y-1">
+            <div class="space-y-1.5 text-[10px]">
+              <div class="p-2 rounded-xl border border-slate-300 bg-white space-y-1">
                 <strong class="uppercase text-slate-900 block">1. ÁMBITO DE OBSERVACIÓN Y GESTIÓN ESCOLAR (SEGÚN HECHOS REPORTADOS)</strong>
-                <div class="${isEspacio1 ? 'font-bold text-slate-950 bg-emerald-50 px-2 py-0.5 rounded' : 'text-slate-500'}">
+                <div class="${isEspacio1 ? 'font-bold text-slate-950 bg-emerald-50 px-1.5 py-0.5 rounded' : 'text-slate-500'}">
                   ${isEspacio1 ? '☑' : '☐'} <strong>A. Aprovechamiento, Seguridad y Asignación de Espacios:</strong> Uso compartido de instalaciones (patios, canchas deportivas), condiciones del área y organización de horarios.
                 </div>
-                <div class="${isCobertura1 ? 'font-bold text-slate-950 bg-emerald-50 px-2 py-0.5 rounded' : 'text-slate-500'}">
+                <div class="${isCobertura1 ? 'font-bold text-slate-950 bg-emerald-50 px-1.5 py-0.5 rounded' : 'text-slate-500'}">
                   ${isCobertura1 ? '☑' : '☐'} <strong>B. Cobertura y Atención del Estudiantado (Salvaguarda):</strong> Ausencia o retiro temporal de personal titular y supervisión presencial continua durante traslados y sesión.
                 </div>
               </div>
 
-              <div class="sheet-box-grow p-3 rounded-xl border border-slate-300 bg-white space-y-1">
+              <div class="p-2 rounded-xl border border-slate-300 bg-white space-y-1">
                 <strong class="uppercase text-slate-900 block">2. DESCRIPCIÓN OBJETIVA DE LA SITUACIÓN (SIN JUICIOS DE VALOR)</strong>
-                <p class="text-slate-800 text-justify">${textoHechos1}</p>
+                <p class="text-slate-800 leading-snug text-justify">${textoHechos1}</p>
               </div>
 
-              <div class="p-3 rounded-xl border border-slate-300 bg-white space-y-1">
+              <div class="p-2 rounded-xl border border-slate-300 bg-white space-y-1">
                 <strong class="uppercase text-slate-900 block">3. INTERVENCIÓN, ACUERDOS Y ESTRATEGIAS DE GESTIÓN</strong>
                 <div>${isEspacio1 ? '☑' : '☐'} Generar acuerdos por escrito en el colectivo docente sobre el uso equitativo y seguro de las instalaciones deportivas.</div>
                 <div>${isCobertura1 ? '☑' : '☐'} Establecer la estrategia de cobertura y acompañamiento presencial conforme a la Guía Operativa vigente.</div>
                 <div><strong>• Acuerdo Específico Registrado:</strong> ${textoAcuerdo1}</div>
               </div>
+
+              <div class="p-2 rounded-xl border border-slate-300 bg-white">
+                <strong class="uppercase text-slate-900 block">4. CORRESPONSABILIDAD DE LA COMUNIDAD ESCOLAR (FAMILIAS)</strong>
+                <div>☑ Informar y coordinar con las instancias directivas y familias las acciones de seguimiento a la seguridad escolar.</div>
+              </div>
             </div>
           </div>
 
-          <div class="pt-2 border-t-2 border-slate-800 shrink-0">
-            <div class="grid grid-cols-4 gap-3 text-center sheet-text-sm leading-tight">
-              <div><div class="border-b border-slate-600 w-11/12 mx-auto mb-1 h-4"></div><strong>${doc}</strong><br>Docente de Educación Física</div>
-              <div><div class="border-b border-slate-600 w-11/12 mx-auto mb-1 h-4"></div><strong>${dir}</strong><br>Dirección / Subdirección</div>
-              <div><div class="border-b border-slate-600 w-11/12 mx-auto mb-1 h-4"></div><strong>${tit1}</strong><br>Docente Titular del Grupo</div>
-              <div><div class="border-b border-slate-600 w-11/12 mx-auto mb-1 h-4"></div><strong>${sup}</strong><br>Supervisión de E.F.</div>
+          <div class="space-y-1">
+            <div class="pt-3 border-t border-slate-400 grid grid-cols-4 gap-3 text-center text-[8.5px] leading-tight">
+              <div><div class="border-b border-slate-500 w-11/12 mx-auto mb-1 h-3.5"></div><strong>${doc}</strong><br>Docente de Educación Física</div>
+              <div><div class="border-b border-slate-500 w-11/12 mx-auto mb-1 h-3.5"></div><strong>${dir}</strong><br>Dirección / Subdirección</div>
+              <div><div class="border-b border-slate-500 w-11/12 mx-auto mb-1 h-3.5"></div><strong>${tit1}</strong><br>Docente Titular del Grupo</div>
+              <div><div class="border-b border-slate-500 w-11/12 mx-auto mb-1 h-3.5"></div><strong>${sup}</strong><br>Supervisión de E.F.</div>
+            </div>
+            <div class="text-[8px] text-slate-500 text-center italic">
+              (Fundamentación Normativa: Plan y Programas de Estudio NEM; Guía Operativa para la Organización y Funcionamiento de los Servicios Educativos — Ejes 4 y 6; Ley General de Educación).
             </div>
           </div>
         </article>
 
-        <article class="print-sheet">
-          <div class="sheet-body">
-            <div class="text-center border-b-2 border-slate-900 pb-1 shrink-0">
-              <div class="font-extrabold sheet-text-sm uppercase">AUTORIDAD EDUCATIVA FEDERAL EN LA CIUDAD DE MÉXICO • DGOSE</div>
-              <div class="font-bold sheet-text-sm uppercase text-amber-800">CAMPO FORMATIVO: DE LO HUMANO Y LO COMUNITARIO • EDUCACIÓN FÍSICA</div>
-              <h3 class="font-display sheet-title-main text-slate-900 pt-0.5">Formato 2: Acta Descriptiva y Bitácora de Incidencia Estudiantil, Salvaguarda y Convivencia Escolar</h3>
+        <article class="print-sheet space-y-2 text-xs">
+          <div class="space-y-1.5">
+            <div class="text-center border-b-2 border-slate-900 pb-1">
+              <div class="font-extrabold text-[10px] uppercase">AUTORIDAD EDUCATIVA FEDERAL EN LA CIUDAD DE MÉXICO</div>
+              <div class="font-bold text-[9px] uppercase text-slate-700">DIRECCIÓN GENERAL DE OPERACIÓN DE SERVICIOS EDUCATIVOS</div>
+              <div class="font-bold text-[9px] uppercase text-amber-800">CAMPO FORMATIVO: DE LO HUMANO Y LO COMUNITARIO • EDUCACIÓN FÍSICA</div>
+              <h3 class="font-display font-black text-xs text-slate-900 pt-0.5">Formato 2: Acta Descriptiva y Bitácora de Incidencia Estudiantil, Salvaguarda y Convivencia Escolar</h3>
             </div>
 
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-300 grid grid-cols-2 gap-1.5 sheet-text-sm shrink-0">
+            <div class="p-2 rounded-xl bg-slate-50 border border-slate-300 grid grid-cols-2 gap-1 text-[10px]">
               <div><strong>• Escuela / Plantel:</strong> ${esc}</div>
               <div><strong>• CCT y Zona Escolar:</strong> ${cct}</div>
               <div><strong>• Grado, Grupo y Turno:</strong> ${grupo}</div>
@@ -2024,43 +1857,46 @@ Devuelve EXCLUSIVAMENTE un JSON con esta estructura:
               <div><strong>• Docente que reporta:</strong> ${doc}</div>
             </div>
 
-            <div class="sheet-box-grow flex flex-col justify-between gap-2 sheet-text-md">
-              <div class="p-3 rounded-xl border border-slate-300 bg-white space-y-1">
+            <div class="space-y-1.5 text-[10px]">
+              <div class="p-2 rounded-xl border border-slate-300 bg-white space-y-1">
                 <div class="flex justify-between items-center">
                   <strong class="uppercase text-slate-900">1. CLASIFICACIÓN DE LA INCIDENCIA EN LA SESIÓN</strong>
-                  <span class="text-xs font-extrabold px-2 py-0.5 rounded bg-amber-100 text-amber-900">Tipología: ${etiquetaConflictoF2}</span>
+                  <span class="text-[9px] font-extrabold px-2 py-0.5 rounded bg-amber-100 text-amber-900">Tipología detectada: ${etiquetaConflictoF2}</span>
                 </div>
-                <div class="${isInterpersonal2 ? 'font-bold text-slate-950 bg-amber-50 px-2 py-0.5 rounded' : 'text-slate-500'}">
+                <div class="${isInterpersonal2 ? 'font-bold text-slate-950 bg-amber-50 px-1.5 py-0.5 rounded' : 'text-slate-500'}">
                   ${isInterpersonal2 ? '☑' : '☐'} Conflicto interpersonal, exclusión o roce físico durante el desarrollo de la situación motriz.
                 </div>
-                <div class="${isAccidente2 ? 'font-bold text-slate-950 bg-amber-50 px-2 py-0.5 rounded' : 'text-slate-500'}">
+                <div class="${isAccidente2 ? 'font-bold text-slate-950 bg-amber-50 px-1.5 py-0.5 rounded' : 'text-slate-500'}">
                   ${isAccidente2 ? '☑' : '☐'} Incidente accidental propio de la acción motriz (caída, contacto fortuito o impacto con implemento).
                 </div>
-                <div class="${isReglaPacto2 ? 'font-bold text-slate-950 bg-amber-50 px-2 py-0.5 rounded' : 'text-slate-500'}">
+                <div class="${isReglaPacto2 ? 'font-bold text-slate-950 bg-amber-50 px-1.5 py-0.5 rounded' : 'text-slate-500'}">
                   ${isReglaPacto2 ? '☑' : '☐'} Controversia normativa, desacuerdo en reglas, aplicación de contención formativa y modificación de la Lógica Interna.
                 </div>
               </div>
 
-              <div class="sheet-box-grow p-3 rounded-xl border border-slate-300 bg-white space-y-1">
+              <div class="p-2 rounded-xl border border-slate-300 bg-white space-y-1">
                 <strong class="uppercase text-slate-900 block">2. NARRACIÓN OBJETIVA Y CRONOLÓGICA DE LOS HECHOS</strong>
-                <p class="text-slate-800 text-justify">${textoNarracion2}</p>
+                <p class="text-slate-800 leading-snug text-justify">${textoNarracion2}</p>
               </div>
 
-              <div class="p-3 rounded-xl border border-slate-300 bg-white space-y-1">
+              <div class="p-2 rounded-xl border border-slate-300 bg-white space-y-1">
                 <strong class="uppercase text-slate-900 block">3. PROTOCOLO DE ACTUACIÓN Y ACUERDOS REPARADORES</strong>
                 <div>☑ Valoración inmediata del estado físico y emocional del alumnado involucrado.</div>
-                <div>☑ Mediación pedagógica mediante diálogo reflexivo (Feedback Interrogativo / Círculos de Diálogo) y compromisos de convivencia pacífica.</div>
+                <div>☑ Mediación pedagógica mediante diálogo reflexivo (Feedback Interrogativo / Círculos de Diálogo) y establecimiento de compromisos de convivencia pacífica.</div>
                 <div><strong>• Compromiso y Seguimiento Institucional:</strong> ${textoCompromiso2}</div>
               </div>
             </div>
           </div>
 
-          <div class="pt-2 border-t-2 border-slate-800 shrink-0">
-            <div class="grid grid-cols-4 gap-3 text-center sheet-text-sm leading-tight">
-              <div><div class="border-b border-slate-600 w-11/12 mx-auto mb-1 h-4"></div><strong>${doc}</strong><br>Docente de Educación Física</div>
-              <div><div class="border-b border-slate-600 w-11/12 mx-auto mb-1 h-4"></div><strong>${dir}</strong><br>Autoridad Directiva</div>
-              <div><div class="border-b border-slate-600 w-11/12 mx-auto mb-1 h-4"></div><strong>${tut2}</strong><br>Madre, Padre o Tutor</div>
-              <div><div class="border-b border-slate-600 w-11/12 mx-auto mb-1 h-4"></div><strong>${sup}</strong><br>Supervisión de E.F.</div>
+          <div class="space-y-1">
+            <div class="pt-3 border-t border-slate-400 grid grid-cols-4 gap-3 text-center text-[8.5px] leading-tight">
+              <div><div class="border-b border-slate-500 w-11/12 mx-auto mb-1 h-3.5"></div><strong>${doc}</strong><br>Docente de Educación Física</div>
+              <div><div class="border-b border-slate-500 w-11/12 mx-auto mb-1 h-3.5"></div><strong>${dir}</strong><br>Autoridad Directiva</div>
+              <div><div class="border-b border-slate-500 w-11/12 mx-auto mb-1 h-3.5"></div><strong>${tut2}</strong><br>Madre, Padre o Tutor</div>
+              <div><div class="border-b border-slate-500 w-11/12 mx-auto mb-1 h-3.5"></div><strong>${sup}</strong><br>Supervisión de E.F.</div>
+            </div>
+            <div class="text-[8px] text-slate-500 text-center italic">
+              (Fundamentación Jurídica y Normativa: Art. 3° Constitucional; Ley General de los Derechos de Niñas, Niños y Adolescentes — LGDNNA, Arts. 13, 46 y 57; Protocolos de Prevención, Detección y Actuación en Escuelas de Educación Básica).
             </div>
           </div>
         </article>
